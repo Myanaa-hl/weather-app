@@ -12,6 +12,9 @@ def  weather(weather_hs) :
         print("=" * wide)
         user_input = input("Enter Your City: ")
         print()
+        if not user_input :
+            print("City Cannot Be Empty!")
+            continue
 
         geo_params = {
             "name" : user_input,
@@ -21,23 +24,25 @@ def  weather(weather_hs) :
         }
 
         try :
-            
-            response = requests.get(geo_url, params=geo_params)
+            response = requests.get(geo_url, params=geo_params, timeout=5)
             response.raise_for_status()
             data = response.json()
+            if data is None :
+                continue
         except requests.exceptions.RequestException as e : 
             print(f"API ERROR {e}")
             continue
         except ValueError :
             print("Invalid JSON")
+            continue
 
-        if "results" not in data :
+        if not data.get("results") :
             print("City Not Found")
         else :
             location = data["results"][0]
             latitude = location["latitude"]
             longitude = location["longitude"]
-            country = location["country"]
+            country = location.get("country","-")
             name = location["name"]
             
 
@@ -47,11 +52,18 @@ def  weather(weather_hs) :
                 "longitude": longitude,
                 "current": "temperature_2m,relative_humidity_2m,wind_speed_10m"
             }
-
-            weather_response = requests.get(weather_url, params=weather_params)
-            weather_data = weather_response.json()
-            current = weather_data["current"]
-
+            try :
+                weather_response = requests.get(weather_url, params=weather_params, timeout=5)
+                weather_response.raise_for_status()
+                weather_data = weather_response.json()
+                if weather_data is None or "current" not in weather_data :
+                    print("The Data is Not Available")
+                    continue
+                current = weather_data["current"]
+            except requests.exceptions.RequestException as e :
+                print(f"API ERROR{e}")
+                continue
+            
             print(f"Country         :   {country}")
             print(f"City            :   {name}")
             print(f"Latitude        :   {latitude}")
@@ -77,10 +89,7 @@ def  weather(weather_hs) :
                     return
                 else :
                     print("the option (y/n)!")
-                    user_ask
-                
-                
-
+                    
 if __name__ == '__main__' :
     weather_hs = []
     weather(weather_hs)       
