@@ -20,8 +20,16 @@ def  weather(weather_hs) :
             "format" : "json"
         }
 
-        response = requests.get(geo_url, params=geo_params)
-        data = response.json()
+        try :
+            
+            response = requests.get(geo_url, params=geo_params)
+            response.raise_for_status()
+            data = response.json()
+        except requests.exceptions.RequestException as e : 
+            print(f"API ERROR {e}")
+            continue
+        except ValueError :
+            print("Invalid JSON")
 
         if "results" not in data :
             print("City Not Found")
@@ -61,9 +69,16 @@ def  weather(weather_hs) :
                                "humidity" : current['relative_humidity_2m'],
                                "wind_speed" : current['wind_speed_10m']})
 
-            user_ask = input("Search Another City (y/n): ").lower().strip()
-            if user_ask == "n" :
-                break
+            while True :
+                user_ask = input("Search Another City (y/n): ").lower().strip()
+                if user_ask == "y" :
+                    break
+                elif user_ask == "n" :
+                    return
+                else :
+                    print("the option (y/n)!")
+                    user_ask
+                
                 
 
 if __name__ == '__main__' :
