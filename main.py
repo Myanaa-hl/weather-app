@@ -2,50 +2,54 @@ import requests
 
 
 wide = 40
+def get_coordinates(user_input) :
+    geo_url = "https://geocoding-api.open-meteo.com/v1/search"
+    
+    geo_params = {
+        "name" : user_input,
+        "count" : 1,
+        "language" : "en",
+        "format" : "json"
+        }
+    try :
+        response = requests.get(geo_url, params=geo_params, timeout=5)
+        response.raise_for_status()
+        data = response.json()
+        if data is None :
+            return None
+        return data
+    except requests.exceptions.RequestException as e : 
+        print(f"API ERROR {e}")
+        return None
+    except ValueError :
+        print("Invalid JSON")
+        return None
+
 def  weather(weather_hs) :
     
     while True :
-        geo_url = "https://geocoding-api.open-meteo.com/v1/search"
 
         print("=" * wide)
-        print(f"{"WEATHER APP":^{wide-2}}")
+        print(f"{'WEATHER APP':^{wide}}")
         print("=" * wide)
-        user_input = input("Enter Your City: ")
+        user_input = input("Enter Your City: ").strip()
         print()
         if not user_input :
             print("City Cannot Be Empty!")
             continue
 
-        geo_params = {
-            "name" : user_input,
-            "count" : 1,
-            "language" : "en",
-            "format" : "json"
-        }
+        place = get_coordinates(user_input)
 
-        try :
-            response = requests.get(geo_url, params=geo_params, timeout=5)
-            response.raise_for_status()
-            data = response.json()
-            if data is None :
-                continue
-        except requests.exceptions.RequestException as e : 
-            print(f"API ERROR {e}")
-            continue
-        except ValueError :
-            print("Invalid JSON")
-            continue
-
-        if not data.get("results") :
+        if  place is None:
             print("City Not Found")
+            continue
         else :
-            location = data["results"][0]
+            location = place["results"][0]
             latitude = location["latitude"]
             longitude = location["longitude"]
             country = location.get("country","-")
             name = location["name"]
             
-
             weather_url = "https://api.open-meteo.com/v1/forecast"
             weather_params = {
                 "latitude": latitude,
@@ -61,7 +65,7 @@ def  weather(weather_hs) :
                     continue
                 current = weather_data["current"]
             except requests.exceptions.RequestException as e :
-                print(f"API ERROR{e}")
+                print(f"API ERROR {e}")
                 continue
             
             print(f"Country         :   {country}")
@@ -73,8 +77,8 @@ def  weather(weather_hs) :
             print(f"Wind Speed      :   {current['wind_speed_10m']}km/h")
             print("-" * wide)
             
-            weather_hs.append({"negara" : country, 
-                               "kota" : name,
+            weather_hs.append({"country" : country, 
+                               "city" : name,
                                "latitude" : latitude,
                                "longitude" : longitude,
                                "temperature" : current['temperature_2m'],
