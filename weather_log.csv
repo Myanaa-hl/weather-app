@@ -1,0 +1,5 @@
+date,country,city,latitude,longitude,temperature,humidity,wind_speed
+2026-12-01,Germany,Hamburg,53.55073,9.99302,3.8,98,9.3
+2026-12-01,Switzerland,Geneva,46.20222,6.14569,7.1,86,3.1
+2026-12-01,Indonesia,Surabaya,-7.24917,112.75083,26.4,92,5.6
+2026-12-01,Indonesia,Jakarta,-6.21462,106.84513,25.2,97,2.9
