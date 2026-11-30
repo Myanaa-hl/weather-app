@@ -1,7 +1,10 @@
 import requests
+import time
+import csv
 
 
 wide = 40
+#place
 def get_coordinates(user_input) :
     geo_url = "https://geocoding-api.open-meteo.com/v1/search"
     
@@ -15,9 +18,10 @@ def get_coordinates(user_input) :
         response = requests.get(geo_url, params=geo_params, timeout=5)
         response.raise_for_status()
         data = response.json()
-        if data is None :
+        results = data.get("results")
+        if not results :
             return None
-        return data['results'][0]
+        return results[0]
     except requests.exceptions.RequestException as e : 
         print(f"API ERROR {e}")
         return None
@@ -26,7 +30,7 @@ def get_coordinates(user_input) :
         return None
     
     
-    
+#weather
 def get_weather(latitude, longitude) :
               
     weather_url = "https://api.open-meteo.com/v1/forecast"
@@ -47,6 +51,7 @@ def get_weather(latitude, longitude) :
         return None
     return weather_data
     
+#result
 def show_weather(place, current) :
     country = place.get("country","-")
     name = place["name"]
@@ -59,7 +64,8 @@ def show_weather(place, current) :
     print(f"Humidity        :   {current['relative_humidity_2m']}%")
     print(f"Wind Speed      :   {current['wind_speed_10m']}km/h")
     print("-" * wide)
-    
+
+#main 
 def  weather(weather_hs) :
     
     while True :
@@ -72,7 +78,9 @@ def  weather(weather_hs) :
         if not user_input :
             print("City Cannot Be Empty!")
             continue
-
+        
+        times = time.strftime("%Y-%m-%d")
+        print(times)
         place = get_coordinates(user_input)
         if  place is None:
             print("City Not Found")
@@ -87,7 +95,8 @@ def  weather(weather_hs) :
         show_weather(place, weather_data['current'])
         current = weather_data['current']
             
-        weather_hs.append({"country" : place['country'], 
+        weather_hs.append({"date" : times,
+                            "country" : place.get('country', '-'), 
                             "city" : place['name'],
                             "latitude" : place['latitude'],
                             "longitude" : place['longitude'],
@@ -103,7 +112,36 @@ def  weather(weather_hs) :
                 return
             else :
                 print("the option (y/n)!")
-                    
-if __name__ == '__main__' :
+
+weather_file = "weather_log.csv"
+fields = ["date", "country", "city", "latitude", "longitude", "temperature","humidity", "wind_speed"] 
+def weather_load() :
     weather_hs = []
+    
+    try :
+        with open(weather_file, "r", newline="") as file :
+            for row in csv.DictReader(file) :
+                weather_hs.append({
+                    "date" : row['date'],
+                    "country" : row['country'],
+                    "city" : row['city'],
+                    "latitude" : float(row['latitude']),
+                    "longitude" : float(row['longitude']),
+                    "temperature" : float(row['temperature']),
+                    "humidity" : int(row['humidity']),
+                    "wind_speed" : float(row['wind_speed'])
+                })
+    except FileNotFoundError :
+        pass
+    return weather_hs
+    
+def weather_save(weather_hs) :
+    with open(weather_file, "w", newline="") as file :
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(weather_hs)
+                        
+if __name__ == '__main__' :
+    weather_hs = weather_load()
     weather(weather_hs)       
+    weather_save(weather_hs)
