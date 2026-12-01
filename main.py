@@ -140,8 +140,21 @@ def weather_save(weather_hs) :
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         writer.writerows(weather_hs)
-                        
+                    
 if __name__ == '__main__' :
     weather_hs = weather_load()
-    weather(weather_hs)       
-    weather_save(weather_hs)
+    
+    print("=" * wide)
+    print(f"{'WEATHER APP':^{wide}}")
+    print("=" * wide)
+    
+    while True :
+        print("1. Find The Data")
+        print("2. Your History")
+        
+        user = input(": ")
+        
+        if user == "1" :
+            weather(weather_hs)       
+            weather_save(weather_hs)
+        
