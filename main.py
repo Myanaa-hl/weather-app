@@ -146,14 +146,24 @@ def history_weather(weather_hs) :
         print("The data Not Found!")
         return
     
-    print("-" * wide)
-    print(f"{'HISTORY':^{wide}}")
-    print("-" * wide)
-    print(f"{'No.':<5} {'City':<13} {'Country':<12} {'Temp':>8}")
-    print("-" * wide)
+    print("-" * 55)
+    print(f"{'HISTORY':^55}")
+    print("-" * 55)
+    print(f"{'No.':<5} {'Country':<18} {'City':<17} {'Temp':>8}")
+    print("-" * 55)
     for number, history in enumerate(weather_hs, 1) :
-        print(f"{number}. {history['country']} {history['city']} : {history['temperature']}°C")
-                    
+        print(f"{number:<5} {history['country']:<18} {history['city']:<17} : {history['temperature']:>8,.1f}°C")
+    print("-" * 55)
+
+    while True :
+        stop = input("(quit for exit): ").lower().strip()
+        if stop == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
+    
 if __name__ == '__main__' :
     weather_hs = weather_load()
     
