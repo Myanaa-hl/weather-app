@@ -140,6 +140,19 @@ def weather_save(weather_hs) :
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         writer.writerows(weather_hs)
+        
+def history_weather(weather_hs) :
+    if not weather_hs :
+        print("The data Not Found!")
+        return
+    
+    print("-" * wide)
+    print(f"{'HISTORY':^{wide}}")
+    print("-" * wide)
+    print(f"{'No.':<5} {'City':<13} {'Country':<12} {'Temp':>8}")
+    print("-" * wide)
+    for number, history in enumerate(weather_hs, 1) :
+        print(f"{number}. {history['country']} {history['city']} : {history['temperature']}°C")
                     
 if __name__ == '__main__' :
     weather_hs = weather_load()
@@ -151,10 +164,12 @@ if __name__ == '__main__' :
     while True :
         print("1. Find The Data")
         print("2. Your History")
-        
-        user = input(": ")
+        print()
+        user = input("Use Number: ")
         
         if user == "1" :
             weather(weather_hs)       
             weather_save(weather_hs)
+        elif user == "2" :
+            history_weather(weather_hs)
         

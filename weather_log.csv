@@ -3,3 +3,6 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-01,Switzerland,Geneva,46.20222,6.14569,7.1,86,3.1
 2026-12-01,Indonesia,Surabaya,-7.24917,112.75083,26.4,92,5.6
 2026-12-01,Indonesia,Jakarta,-6.21462,106.84513,25.2,97,2.9
+2026-12-02,Ireland,Dublin,53.33306,-6.24889,9.8,81,15.5
+2026-12-02,Ireland,Cork,51.89797,-8.47061,9.7,84,12.2
+2026-12-02,United Kingdom,London,51.50853,-0.12574,13.2,95,18.0
