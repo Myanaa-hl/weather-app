@@ -146,14 +146,14 @@ def history_weather(weather_hs) :
         print("The data Not Found!")
         return
     
-    print("-" * 55)
-    print(f"{'HISTORY':^55}")
-    print("-" * 55)
-    print(f"{'No.':<5} {'Country':<18} {'City':<17} {'Temp':>8}")
-    print("-" * 55)
+    print("-" * 65)
+    print(f"{'HISTORY':^65}")
+    print("-" * 65)
+    print(f"{'No.':<5} {'Date':<13} {'Country':<18} {'City':<17} {'Temp':>8}")
+    print("-" * 65)
     for number, history in enumerate(weather_hs, 1) :
-        print(f"{number:<5} {history['country']:<18} {history['city']:<17} : {history['temperature']:>8,.1f}°C")
-    print("-" * 55)
+        print(f"{number:<5} {history['date']:<13} {history['country']:<18} {history['city']:<17} {history['temperature']:>6,.1f}°C")
+    print("-" * 65)
 
     while True :
         stop = input("(quit for exit): ").lower().strip()
@@ -164,6 +164,22 @@ def history_weather(weather_hs) :
             continue
     print()
     
+def search_weather(weather_hs) :
+    if not weather_hs :
+        print("The Data Not Found")
+        return
+    finding = input("Find Your City: ").title()
+    
+    for search in weather_hs :
+        if finding == search['city'] :
+            print (f"Country       :   {search['country']}")
+            print(f"City           :   {search['city']}")
+            print(f"Latitude       :   {search['latitude']}")
+            print(f"Longitude      :   {search['longitude']}")
+            print(f"Temperature    :   {search['temperature']}°C")
+            print(f"Humidity       :   {search['humidity']}%")
+            print(f"Wind Speed     :   {search['wind_speed']}km/h")
+        
 if __name__ == '__main__' :
     weather_hs = weather_load()
     
@@ -174,6 +190,7 @@ if __name__ == '__main__' :
     while True :
         print("1. Find The Data")
         print("2. Your History")
+        print("3. Search")
         print()
         user = input("Use Number: ")
         
@@ -182,4 +199,5 @@ if __name__ == '__main__' :
             weather_save(weather_hs)
         elif user == "2" :
             history_weather(weather_hs)
-        
+        elif user == "3" :
+            search_weather(weather_hs)
