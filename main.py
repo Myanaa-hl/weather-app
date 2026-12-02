@@ -213,6 +213,7 @@ if __name__ == '__main__' :
         print("1. Find The Data")
         print("2. Your History")
         print("3. Search")
+        print("4. Delete")
         print()
         user = input("Use Number: ")
         
