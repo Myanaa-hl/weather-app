@@ -73,7 +73,7 @@ def  weather(weather_hs) :
         print("=" * wide)
         print(f"{'WEATHER APP':^{wide}}")
         print("=" * wide)
-        user_input = input("Enter Your City: ").strip()
+        user_input = input("Enter Your City: ").strip().title()
         print()
         if not user_input :
             print("City Cannot Be Empty!")
@@ -165,21 +165,43 @@ def history_weather(weather_hs) :
     print()
     
 def search_weather(weather_hs) :
-    if not weather_hs :
-        print("The Data Not Found")
-        return
-    finding = input("Find Your City: ").title()
     
-    for search in weather_hs :
-        if finding == search['city'] :
-            print (f"Country       :   {search['country']}")
-            print(f"City           :   {search['city']}")
-            print(f"Latitude       :   {search['latitude']}")
-            print(f"Longitude      :   {search['longitude']}")
-            print(f"Temperature    :   {search['temperature']}°C")
-            print(f"Humidity       :   {search['humidity']}%")
-            print(f"Wind Speed     :   {search['wind_speed']}km/h")
+    while True :
+    
+        if not weather_hs :
+            print("The Data Not Found")
+            return
+        finding = input("Find Your City: ").title()
         
+        found = False
+        
+        for search in weather_hs :
+            if finding == search['city'] :
+                print("-" * wide)
+                print(f"Country        :   {search['country']}")
+                print(f"City           :   {search['city']}")
+                print(f"Latitude       :   {search['latitude']}")
+                print(f"Longitude      :   {search['longitude']}")
+                print(f"Temperature    :   {search['temperature']}°C")
+                print(f"Humidity       :   {search['humidity']}%")
+                print(f"Wind Speed     :   {search['wind_speed']}km/h")
+                print("-" * wide)
+                
+                found = True
+        
+        if not found :
+            print("The City Not Found")
+            
+        while True :
+            user_ask = input("Search Another City (y/n): ").lower().strip()
+            if user_ask == "y" :
+                break
+            elif user_ask == "n" :
+                return
+            else :
+                print("the option (y/n)!")
+                
+            
 if __name__ == '__main__' :
     weather_hs = weather_load()
     
@@ -201,3 +223,6 @@ if __name__ == '__main__' :
             history_weather(weather_hs)
         elif user == "3" :
             search_weather(weather_hs)
+        else :
+            print("The Input Not Match!")
+            continue
