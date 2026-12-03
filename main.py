@@ -201,6 +201,24 @@ def search_weather(weather_hs) :
             else :
                 print("the option (y/n)!")
                 
+def delete_weather(weather_hs) :
+    if not weather_hs :
+        print("The Data is Empty")
+        return
+    
+    user_delete = input("Find The City You Want to Delete: ").strip().title()
+
+    found = False
+    
+    for cities in weather_hs :
+        if user_delete == cities['city'] :
+            weather_hs.remove(cities)
+            print("Delete Success")
+            
+            found = True
+            break
+    if not found :
+        print("The City Not Found")
             
 if __name__ == '__main__' :
     weather_hs = weather_load()
@@ -224,6 +242,9 @@ if __name__ == '__main__' :
             history_weather(weather_hs)
         elif user == "3" :
             search_weather(weather_hs)
+        elif user == "4" :
+            delete_weather(weather_hs)
+            weather_save(weather_hs)
         else :
             print("The Input Not Match!")
             continue
