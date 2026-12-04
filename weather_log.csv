@@ -6,7 +6,6 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-04,United States,New York,40.71427,-74.00597,11.5,65,13.6
 2026-12-04,United Kingdom,Edinburgh,55.95206,-3.19648,2.8,100,4.0
 2026-12-04,Switzerland,Geneva,46.20222,6.14569,4.5,91,0.4
-2026-12-04,Russia,Moscow,55.75204,37.61781,-5.6,89,9.0
 2026-12-04,Ireland,Cork,51.89797,-8.47061,9.4,91,3.2
 2026-12-04,The Netherlands,Amsterdam,52.37403,4.88969,7.6,94,8.6
 2026-12-04,Norway,Bergen,60.39299,5.32415,8.3,99,5.4
@@ -17,3 +16,8 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-05,Spain,Madrid,40.4165,-3.70256,6.9,90,3.8
 2026-12-05,United Kingdom,London,51.50853,-0.12574,11.2,89,6.1
 2026-12-05,Australia,Sydney,-33.86785,151.20732,22.7,71,6.7
+2026-12-05,Russia,Moscow,55.75204,37.61781,-6.9,91,4.4
+2026-12-05,United States,Miami,25.77427,-80.19366,25.4,85,8.0
+2026-12-05,United States,Havana,41.13728,-82.74713,13.3,93,21.0
+2026-12-05,United Kingdom,Manchester,53.48095,-2.23743,9.7,87,6.8
+2026-12-05,United Kingdom,York,53.95763,-1.08271,5.7,98,5.8

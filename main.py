@@ -219,10 +219,11 @@ def delete_weather(weather_hs) :
         print("The City Not Found")
         return False
         
+    print("-" * 50)
     for number,index in enumerate(matches, 1) :
         read = weather_hs[index]
-        print(f"{number}. {read['date']} {read['city']} {read['temperature']}°C")
-        
+        print(f"{number}. {read['date']:<10} {read['city']:>18} {read['temperature']:>15}°C")
+    print("-" * 50)
     try :
         erase = int(input("Which One Do You Want to Delete(Number): "))
     except ValueError :
