@@ -178,6 +178,7 @@ def search_weather(weather_hs) :
         for search in weather_hs :
             if finding == search['city'] :
                 print("-" * wide)
+                print(f"{search['date']}")
                 print(f"Country        :   {search['country']}")
                 print(f"City           :   {search['city']}")
                 print(f"Latitude       :   {search['latitude']}")
@@ -204,22 +205,43 @@ def search_weather(weather_hs) :
 def delete_weather(weather_hs) :
     if not weather_hs :
         print("The Data is Empty")
-        return
-    
+        return False
+        
     user_delete = input("Find The City You Want to Delete: ").strip().title()
 
-    found = False
-    
-    for cities in weather_hs :
-        if user_delete == cities['city'] :
-            weather_hs.remove(cities)
-            print("Delete Success")
-            
-            found = True
-            break
-    if not found :
+    matches = []
+
+    for index, cities in enumerate(weather_hs) :
+        if cities['city'] == user_delete :
+            matches.append(index)
+        
+    if not matches :
         print("The City Not Found")
-            
+        return False
+        
+    for number,index in enumerate(matches, 1) :
+        read = weather_hs[index]
+        print(f"{number}. {read['date']} {read['city']} {read['temperature']}°C")
+        
+    try :
+        erase = int(input("Which One Do You Want to Delete(Number): "))
+    except ValueError :
+        print("Please Type A Number")
+        return False
+    if erase < 1 or erase > len(matches) :
+        print("That Number is Not The List")
+        return False
+    
+    sure = input("Are You Sure? [y/n]").lower().strip()
+    if sure != "y" :
+        print("Delete Cancelled")
+        return False
+    
+    weather_hs.pop(matches[erase - 1])
+    print("Delete Success")
+    return True
+        
+        
 if __name__ == '__main__' :
     weather_hs = weather_load()
     
