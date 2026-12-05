@@ -1,7 +1,5 @@
 
-from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather
-
-
+from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
 
 wide = 40
 if __name__ == '__main__' :
@@ -16,6 +14,7 @@ if __name__ == '__main__' :
         print("2. Your History")
         print("3. Search")
         print("4. Delete")
+        print("5. Update (Opsional)")
         print()
         user = input("Use Number: ")
         
@@ -28,6 +27,9 @@ if __name__ == '__main__' :
             search_weather(weather_hs)
         elif user == "4" :
             delete_weather(weather_hs)
+            weather_save(weather_hs)
+        elif user == "5":
+            update_weather(weather_hs)
             weather_save(weather_hs)
         else :
             print("The Input Not Match!")

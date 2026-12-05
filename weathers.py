@@ -165,7 +165,7 @@ def delete_weather(weather_hs) :
     try :
         erase = int(input("Which One Do You Want to Delete(Number): "))
     except ValueError :
-        print("Please Type A Number")
+        print("Please Type a Number")
         return False
     if erase < 1 or erase > len(matches) :
         print("That Number is Not The List")
@@ -179,3 +179,47 @@ def delete_weather(weather_hs) :
     weather_hs.pop(matches[erase - 1])
     print("Delete Success")
     return True
+
+def update_weather(weather_hs) :
+    if not weather_hs :
+        print("The Data is Empty")
+        return False
+    
+    user_update = input("Find The City You Want to Update: ").strip().title()
+
+    update = []
+
+    for index, land in enumerate(weather_hs) :
+            if land['city'] == user_update :
+                update.append(index)
+    
+    if not update :
+        print("The City Not Found")
+        return False
+    
+    print("-" * 50)
+    for number,index in enumerate(update, 1) :
+        upgrade = weather_hs[index]
+        print(f"{number}. {upgrade['date']:<10} {upgrade['city']:>18} {upgrade['temperature']:>15}°C")
+        print("-" * 50)
+        
+    try :
+        updates = int(input("Which Temperature Do You Want to Update(Number): "))
+    except ValueError :
+        print("Please Type a Number")
+        return False
+    if updates < 1 or updates > len(update) :
+        print("That Number is Not The List")
+        return False
+    
+    try :
+        new_temperature = float(input("Enter New Temperature: "))
+    except ValueError :
+        print("Please Type a Number")
+        return False
+    
+    weather_hs[update[updates-1]]['temperature'] = new_temperature
+    print("Update Success")
+    return True
+    
+    

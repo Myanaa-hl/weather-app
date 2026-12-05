@@ -12,7 +12,7 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-04,Indonesia,Bandung,-6.92222,107.60694,21.0,99,2.9
 2026-12-04,United Kingdom,Birmingham,52.48142,-1.89983,7.7,96,7.6
 2026-12-04,United States,Boston,42.35843,-71.05977,9.4,64,11.7
-2026-12-04,Germany,Hamburg,53.55073,9.99302,3.8,100,4.6
+2026-12-04,Germany,Hamburg,53.55073,9.99302,-1.5,100,4.6
 2026-12-05,Spain,Madrid,40.4165,-3.70256,6.9,90,3.8
 2026-12-05,United Kingdom,London,51.50853,-0.12574,11.2,89,6.1
 2026-12-05,Russia,Moscow,55.75204,37.61781,-6.9,91,4.4
@@ -23,3 +23,4 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-06,Spain,Barcelona,41.38879,2.15899,10.3,89,5.6
 2026-12-06,Australia,Sydney,-33.86785,151.20732,25.6,67,8.3
 2026-12-06,United States,New York,40.71427,-74.00597,14.5,74,10.1
+2026-12-06,Russia,Moscow,55.75204,37.61781,-6.1,88,7.7
