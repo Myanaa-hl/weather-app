@@ -24,3 +24,10 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-06,Australia,Sydney,-33.86785,151.20732,25.6,67,8.3
 2026-12-06,United States,New York,40.71427,-74.00597,14.5,74,10.1
 2026-12-06,Russia,Moscow,55.75204,37.61781,-6.1,88,7.7
+2026-12-07,United States,Mexico,39.16976,-91.88295,9.4,92,24.9
+2026-12-07,Germany,Dortmund,51.51494,7.466,1.1,91,7.6
+2026-12-07,France,Lille,50.63391,3.05512,4.7,91,8.6
+2026-12-07,Republic of Türkiye,Istanbul,41.01384,28.94966,3.2,85,21.7
+2026-12-07,Finland,Betlehem,60.91096,21.56954,5.0,80,23.0
+2026-12-07,Australia,Cotswold,-37.13333,143.9,9.4,67,19.1
+2026-12-07,United States,Manhattan,40.78343,-73.96625,8.5,69,16.2
