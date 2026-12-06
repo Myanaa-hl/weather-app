@@ -1,6 +1,27 @@
 import time
 from API import get_coordinates, get_weather, show_weather
 import csv
+import unicodedata
+
+
+def normalize_text(text) :
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(
+        char for  char in text if not unicodedata.combining(char)
+    )
+    
+    special_chars = {
+        "ø": "o",
+        "æ": "ae",
+        "å": "a",
+        "ß": "ss"
+    }
+    
+    text = "".join(
+        special_chars.get(char, char) for char in text
+    )
+
+    return text.casefold()
 
 wide = 40
 #main 
@@ -87,7 +108,7 @@ def history_weather(weather_hs) :
     print("-" * 70)
     print(f"{'HISTORY':^70}")
     print("-" * 70)
-    print(f"{'No.':<5} {'Date':<13} {'Country':<20} {'City':<10} {'Temp':>18}")
+    print(f"{'No.':<5} {'Date':<13} {'Country':<20} {'City':<10} {'Temp':>17}")
     print("-" * 70)
     for number, history in enumerate(weather_hs, 1) :
         print(f"{number:<5} {history['date']:<13} {history['country']:<20} {history['city']:<10} {history['temperature']:>16,.1f}°C")
@@ -109,12 +130,12 @@ def search_weather(weather_hs) :
         if not weather_hs :
             print("The Data Not Found")
             return
-        finding = input("Find Your City: ").title()
+        finding = input("Find Your City: ").title().strip()
         
         found = False
         
         for search in weather_hs :
-            if finding == search['city'] :
+            if normalize_text(finding) == normalize_text(search['city']) :
                 print("-" * wide)
                 print(f"{search['date']}")
                 print(f"Country        :   {search['country']}")
@@ -150,7 +171,7 @@ def delete_weather(weather_hs) :
     matches = []
 
     for index, cities in enumerate(weather_hs) :
-        if cities['city'] == user_delete :
+        if normalize_text(cities['city']) == normalize_text(user_delete) :
             matches.append(index)
         
     if not matches :
@@ -190,7 +211,7 @@ def update_weather(weather_hs) :
     update = []
 
     for index, land in enumerate(weather_hs) :
-            if land['city'] == user_update :
+            if normalize_text(land['city']) == normalize_text(user_update) :
                 update.append(index)
     
     if not update :
