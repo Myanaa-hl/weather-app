@@ -5,6 +5,7 @@ wide = 40
 if __name__ == '__main__' :
     weather_hs = weather_load()
     country_stats = {}
+    country_count = {}
     
     print("=" * wide)
     print(f"{'WEATHER APP':^{wide}}")
@@ -34,7 +35,7 @@ if __name__ == '__main__' :
             update_weather(weather_hs)
             weather_save(weather_hs)
         elif user == "6" :
-            weather_stats(weather_hs, country_stats)
+            weather_stats(weather_hs, country_stats, country_count)
         else :
             print("The Input Not Match!")
             continue
