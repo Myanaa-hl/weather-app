@@ -108,10 +108,10 @@ def history_weather(weather_hs) :
     print("-" * 70)
     print(f"{'HISTORY':^70}")
     print("-" * 70)
-    print(f"{'No.':<5} {'Date':<13} {'Country':<20} {'City':<10} {'Temp':>17}")
+    print(f"{'No.':<5} {'Date':<13} {'Country':<20} {'City':<10} {'Temp':>18}")
     print("-" * 70)
     for number, history in enumerate(weather_hs, 1) :
-        print(f"{number:<5} {history['date']:<13}{history['country']:<20}{history['city']:<15} {history['temperature']:>13,.1f}°C")
+        print(f"{number:<5} {history['date']:<13}{history['country']:<20} {history['city']:<15} {history['temperature']:>12,.1f}°C")
     print("-" * 70)
 
     while True :

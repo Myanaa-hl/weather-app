@@ -58,9 +58,10 @@ def ovr_stats(weather_hs) :
            max_weather = overall['temperature']
        if overall['temperature'] < min_weather :
            min_weather = overall['temperature']
-       
+    avg_overall = total_temp / total_ovr
     print(f"Total Records {total_ovr:>19} Search")
-    print(f"Total Temperature Overall {total_temp:>12,.2f}")
+    print(f"Total Temperature Overall {total_temp:>12,.2f}°C")
     print(f"Overall Maximum Weather {max_weather:>14,.2f}°C")
     print(f"Overall Minimum Weather {min_weather:>14,.2f}°C")
+    print(f"Average Overall {avg_overall:>24,.2f}")
     
