@@ -37,3 +37,17 @@ def weather_stats(weather_hs) :
             print("Again!")
             continue
     print()
+    
+def ovr_stats(weather_hs) :
+
+    ovr_total = {}
+    if len(weather_hs) == 0 :
+        print("The Data Not Found")
+    
+    total_ovr = 0
+    max_weather = 0
+    for overall in weather_hs :
+       total_ovr += 1
+       maxim =max_weather + overall['temperature']
+    print(total_ovr)
+    print(f"{maxim:,.2f}")
