@@ -23,7 +23,9 @@ def weather_stats(weather_hs) :
     print("-" * wide)
     for land in country_stats :
         average = country_stats[land] / country_count[land]
-        print(f"{land:<20} {country_count[land]:>15} {average:>14,.2f}°C ")
+        maximum = max(country_stats)
+        minimum = min(country_stats)
+        print(f"{land:<20} {country_count[land]:>15} {average:>14,.2f}°C   ")
     print("=" * wide) 
     
     while True :
