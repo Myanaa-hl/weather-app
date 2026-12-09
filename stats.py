@@ -24,4 +24,11 @@ def weather_stats(weather_hs, country_stats, country_count) :
         print(f"{land:<20} {country_count[land]:>15} {average:>16,.2f} ")
     print("=" * wide) 
     
-       
+    while True :
+        quit = input("(quit for exit): ").lower().strip()
+        if quit == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
