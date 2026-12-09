@@ -37,7 +37,7 @@ def  weather(weather_hs) :
             print("City Cannot Be Empty!")
             continue
         
-        times = time.strftime("%Y/%m/%d")
+        times = time.strftime("%d/%m/%Y")
         print(times)
         place = get_coordinates(user_input)
         if  place is None:
@@ -111,7 +111,7 @@ def history_weather(weather_hs) :
     print(f"{'No.':<5} {'Date':<13} {'Country':<20} {'City':<10} {'Temp':>17}")
     print("-" * 70)
     for number, history in enumerate(weather_hs, 1) :
-        print(f"{number:<5} {history['date']:<13} {history['country']:<20} {history['city']:<12} {history['temperature']:>14,.1f}°C")
+        print(f"{number:<5} {history['date']:<13}{history['country']:<20}{history['city']:<15} {history['temperature']:>13,.1f}°C")
     print("-" * 70)
 
     while True :
