@@ -54,3 +54,10 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026-12-09,Norway,Trondheim,63.43049,10.39506,-0.2,76,2.2
 2026-12-09,Norway,Ålesund,62.47225,6.15492,4.8,77,13.0
 2026-12-09,Republic of Türkiye,Ankara,39.91987,32.85427,-2.7,81,7.0
+2026-12-09,Indonesia,Jakarta,-6.21462,106.84513,29.9,78,3.6
+2026-12-09,Indonesia,Makassar,-5.14861,119.43194,28.4,81,6.9
+2026-12-09,Malaysia,Johor Bahru,1.4655,103.7578,26.9,89,1.9
+2026-12-09,Malaysia,Kuala Lumpur,3.1412,101.68653,29.1,75,3.8
+2026-12-09,Taiwan,Taipei,25.05306,121.52639,21.9,84,7.9
+2026/12/09,Indonesia,Timika,-4.61407,136.67679,28.1,88,5.3
+2026/12/09,Indonesia,Malang,-7.9797,112.6304,26.9,77,6.7

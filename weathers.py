@@ -3,7 +3,7 @@ from API import get_coordinates, get_weather, show_weather
 import csv
 import unicodedata
 
-
+#tools
 def normalize_text(text) :
     text = unicodedata.normalize("NFKD", text)
     text = "".join(
@@ -20,7 +20,6 @@ def normalize_text(text) :
     text = "".join(
         special_chars.get(char, char) for char in text
     )
-
     return text.casefold()
 
 wide = 40
@@ -38,7 +37,7 @@ def  weather(weather_hs) :
             print("City Cannot Be Empty!")
             continue
         
-        times = time.strftime("%Y-%m-%d")
+        times = time.strftime("%Y/%m/%d")
         print(times)
         place = get_coordinates(user_input)
         if  place is None:
@@ -94,6 +93,7 @@ def weather_load() :
         pass
     return weather_hs
     
+#save_load
 def weather_save(weather_hs) :
     with open(weather_file, "w", newline="") as file :
         writer = csv.DictWriter(file, fieldnames=fields)
@@ -111,7 +111,7 @@ def history_weather(weather_hs) :
     print(f"{'No.':<5} {'Date':<13} {'Country':<20} {'City':<10} {'Temp':>17}")
     print("-" * 70)
     for number, history in enumerate(weather_hs, 1) :
-        print(f"{number:<5} {history['date']:<13} {history['country']:<20} {history['city']:<10} {history['temperature']:>16,.1f}°C")
+        print(f"{number:<5} {history['date']:<13} {history['country']:<20} {history['city']:<12} {history['temperature']:>14,.1f}°C")
     print("-" * 70)
 
     while True :
@@ -122,7 +122,8 @@ def history_weather(weather_hs) :
             print("Again!")
             continue
     print()
-    
+  
+#search  
 def search_weather(weather_hs) :
     
     while True :
@@ -160,7 +161,8 @@ def search_weather(weather_hs) :
                 return
             else :
                 print("the option (y/n)!")
-                
+
+#delete
 def delete_weather(weather_hs) :
     if not weather_hs :
         print("The Data is Empty")
@@ -201,6 +203,7 @@ def delete_weather(weather_hs) :
     print("Delete Success")
     return True
 
+#update
 def update_weather(weather_hs) :
     if not weather_hs :
         print("The Data is Empty")
