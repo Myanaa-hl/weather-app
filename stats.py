@@ -39,15 +39,20 @@ def weather_stats(weather_hs) :
     print()
     
 def ovr_stats(weather_hs) :
+    lenght = 40
 
-    ovr_total = {}
     if len(weather_hs) == 0 :
         print("The Data Not Found")
     
     total_ovr = 0
     max_weather = 0
+    print("=" * lenght)
+    print(f"{'OVERALL STATISTIC':^{lenght}}")
+    print("=" * lenght)
     for overall in weather_hs :
        total_ovr += 1
        maxim =max_weather + overall['temperature']
-    print(total_ovr)
-    print(f"{maxim:,.2f}")
+       
+    print(f"Total Records {total_ovr:>20} Search")
+    print(f"Overall Maximum Weather {maxim:>18,.2f}°C")
+    
