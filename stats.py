@@ -1,7 +1,10 @@
 
 wide = 53
-def weather_stats(weather_hs, country_stats, country_count) :
+def weather_stats(weather_hs) :
         
+        
+    country_stats = {}
+    country_count = {}
     if len(weather_hs) == 0 :
         print("The Data Not Found")
         return False
@@ -10,9 +13,8 @@ def weather_stats(weather_hs, country_stats, country_count) :
         land = weat['country'] 
         temp = weat['temperature']
 
-        numb = 1
         country_stats[land] = country_stats.get(land, 0) + temp
-        country_count[land] = country_count.get(land, 0) + numb
+        country_count[land] = country_count.get(land, 0) + 1
         
     print("=" * wide)
     print(f"{'WEATHER STATISTIC':^{wide}}")
@@ -21,7 +23,7 @@ def weather_stats(weather_hs, country_stats, country_count) :
     print("-" * wide)
     for land in country_stats :
         average = country_stats[land] / country_count[land]
-        print(f"{land:<20} {country_count[land]:>15} {average:>16,.2f} ")
+        print(f"{land:<20} {country_count[land]:>15} {average:>14,.2f}°C ")
     print("=" * wide) 
     
     while True :
