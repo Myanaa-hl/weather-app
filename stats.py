@@ -70,7 +70,7 @@ def ovr_stats(weather_hs) :
     print(f"The Most Hottest Country is {country_ovr} {max_weather}°C")
     print("=" * lenght)
     
-def city_stats (weather_hs) :
+def cities_stats (weather_hs) :
     
     city_stats = {}
     city_count = {}
@@ -81,20 +81,20 @@ def city_stats (weather_hs) :
     city_maxi = {}
     city_minim = {}
     for ct in weather_hs :
-        land = ct['city'] 
+        city = ct['city'] 
         temp = ct['temperature']
-        city_maxi[land] = max(city_maxi.get(land, temp), temp)
-        city_minim[land] = min(city_minim.get(land, temp), temp)
-        city_stats[land] = city_stats.get(land, 0) + temp
-        city_count[land] = city_count.get(land, 0) + 1
+        city_maxi[city] = max(city_maxi.get(city, temp), temp)
+        city_minim[city] = min(city_minim.get(city, temp), temp)
+        city_stats[city] = city_stats.get(city, 0) + temp
+        city_count[city] = city_count.get(city, 0) + 1
         
     print("=" * wide)
-    print(f"{'WEATHER STATISTIC':^{wide}}")
+    print(f"{'CITIES STATISTIC':^{wide}}")
     print("=" * wide)
     print(f"{'City':<20} {'Records':>5} {'Avg':>8} {'Max':>8} {'Min':>10}")
     print("-" * wide)
     
-    for land in city_stats :
-        average = city_stats[land] / city_count[land]
-        print(f"{land:<20} {city_count[land]:>5} {average:>8,.2f}°C {city_maxi[land]:>8,.2f}°C {city_minim[land]:>9,.2f}°C ")
+    for city in city_stats :
+        average = city_stats[city] / city_count[city]
+        print(f"{city:<20} {city_count[city]:>5} {average:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
     print("=" * wide) 

@@ -66,3 +66,5 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 11/12/2026,Indonesia,Makassar,-5.14861,119.43194,25.8,96,3.0
 11/12/2026,United Kingdom,London,51.50853,-0.12574,10.1,91,14.8
 11/12/2026,United Kingdom,Oxford,51.75222,-1.25596,10.2,82,16.2
+11/12/2026,Norway,Bergen,60.39299,5.32415,2.1,94,10.4
+11/12/2026,Sweden,Stockholm,59.32938,18.06871,0.6,92,24.8
