@@ -67,7 +67,8 @@ def ovr_stats(weather_hs) :
     print(f"Overall Minimum Weather {min_weather:>14,.2f}°C")
     print(f"Average Overall {avg_overall:>24,.2f}")
     print("-" * lenght)
-    print(f"The Most Hottest Country is {country_ovr} {max_weather}°C")
+    print(f"The Most Hottest Country is {country_ovr:>12}")
+    print(f"Indonesia's Weather {max_weather:>18,.2f}°C")
     print("=" * lenght)
     
 def cities_stats (weather_hs) :
@@ -98,3 +99,34 @@ def cities_stats (weather_hs) :
         average = city_stats[city] / city_count[city]
         print(f"{city:<20} {city_count[city]:>5} {average:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
     print("=" * wide) 
+    
+def date_stats(weather_hs) :
+    
+    wides = 40 
+    
+    date_stats = {}
+    date_count = {}
+    if len(weather_hs) == 0 :
+        print("The Data Not Found")
+        return False
+        
+    date_maxi = {}
+    date_minim = {}
+    for dt in weather_hs :
+        date = dt['date'] 
+        temp = dt['temperature']
+        date_maxi[date] = max(date_maxi.get(date, temp), temp)
+        date_minim[date] = min(date_minim.get(date, temp), temp)
+        date_stats[date] = date_stats.get(date, 0) + temp
+        date_count[date] = date_count.get(date, 0) + 1
+        
+    print("=" * wides)
+    print(f"{'CITIES STATISTIC':^{wides}}")
+    print("=" * wides)
+    print(f"{'Date':<10} {'Records':>10} {'Avg':>15}")
+    print("-" * wides)
+    
+    for date in date_stats :
+        average = date_stats[date] / date_count[date]
+        print(f"{date:<10} {date_count[date]:>10} {average:>15,.2f}°C")
+    print("=" * wides) 
