@@ -123,10 +123,10 @@ def date_stats(weather_hs) :
     print("=" * wides)
     print(f"{'CITIES STATISTIC':^{wides}}")
     print("=" * wides)
-    print(f"{'Date':<10} {'Records':>10} {'Avg':>15}")
+    print(f"{'Date':<10} {'Records':>12} {'Avg':>15}")
     print("-" * wides)
     
     for date in date_stats :
         average = date_stats[date] / date_count[date]
-        print(f"{date:<10} {date_count[date]:>10} {average:>15,.2f}°C")
+        print(f"{date:<10} {date_count[date]:>10} {average:>16,.2f}°C")
     print("=" * wides) 
