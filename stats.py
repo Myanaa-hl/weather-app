@@ -121,7 +121,7 @@ def date_stats(weather_hs) :
         date_count[date] = date_count.get(date, 0) + 1
         
     print("=" * wides)
-    print(f"{'CITIES STATISTIC':^{wides}}")
+    print(f"{'DATE STATISTIC':^{wides}}")
     print("=" * wides)
     print(f"{'Date':<10} {'Records':>12} {'Avg':>15}")
     print("-" * wides)
