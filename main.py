@@ -1,4 +1,4 @@
-from stats import weather_stats, ovr_stats
+from stats import weather_stats, ovr_stats, city_stats
 from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
 
 wide = 40
@@ -17,6 +17,7 @@ if __name__ == '__main__' :
         print("5. Update (Opsional)")
         print("6. Weather Statistic")
         print("7. Overall Statistic")
+        print("8. City Statistic")
         print()
         user = input("Use Number: ")
         
@@ -37,6 +38,8 @@ if __name__ == '__main__' :
             weather_stats(weather_hs)
         elif user == "7" :
             ovr_stats(weather_hs)
+        elif user == "8" :
+            city_stats(weather_hs)
         else :
             print("The Input Not Match!")
             continue
