@@ -15,10 +15,8 @@ if __name__ == '__main__' :
         print("3. Search")
         print("4. Delete")
         print("5. Update (Opsional)")
-        print("6. Weather Statistic")
-        print("7. Overall Statistic")
-        print("8. City Statistic")
-        print("9. Date Statistic")
+        print("6. Statistic")
+        
         print()
         user = input("Use Number: ")
         
@@ -36,13 +34,33 @@ if __name__ == '__main__' :
             update_weather(weather_hs)
             weather_save(weather_hs)
         elif user == "6" :
-            weather_stats(weather_hs)
-        elif user == "7" :
-            ovr_stats(weather_hs)
-        elif user == "8" :
-            cities_stats(weather_hs)
-        elif user == "9" :
-            date_stats(weather_hs)
+            print()
+            print("=" * wide)
+            print(f"{'STATISTIC':^{wide}}")
+            print("=" * wide)
+            print()
+            while True :
+                print("1. Overall Statistic")
+                print("2. Weather Statistic")
+                print("3. City Statistic")
+                print("4. Date Statistic")
+                print("5. Quit")
+                print()
+                weather_input = input("Use Number: ")
+                
+                if weather_input == "1" :
+                    ovr_stats(weather_hs)
+                elif weather_input == "2" :
+                     weather_stats(weather_hs)
+                elif weather_input == "3" :
+                    cities_stats(weather_hs) 
+                elif weather_input == "4" :
+                    date_stats(weather_hs)
+                elif weather_input == "5" :
+                    break
+                else :
+                    print("The Input Not Match")
+                    continue
         else :
             print("The Input Not Match!")
             continue
