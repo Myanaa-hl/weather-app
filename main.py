@@ -1,8 +1,8 @@
-from stats import weather_stats, ovr_stats, cities_stats, date_stats
+from stats import weather_stats, ovr_stats, cities_stats, date_stats, temperature_class
 from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
 
 wide = 40
-if __name__ == '__main__' :
+def main() :
     weather_hs = weather_load()
     
     print("=" * wide)
@@ -16,9 +16,10 @@ if __name__ == '__main__' :
         print("4. Delete")
         print("5. Update (Opsional)")
         print("6. Statistic")
+        print("7. Temperature Classification")
         
         print()
-        user = input("Use Number: ")
+        user = input("Use Number: ").strip()
         
         if user == "1" :
             weather(weather_hs)      
@@ -28,8 +29,8 @@ if __name__ == '__main__' :
         elif user == "3" :
             search_weather(weather_hs)
         elif user == "4" :
-            delete_weather(weather_hs)
-            weather_save(weather_hs)
+            if delete_weather(weather_hs) :
+                weather_save(weather_hs)
         elif user == "5":
             update_weather(weather_hs)
             weather_save(weather_hs)
@@ -38,7 +39,6 @@ if __name__ == '__main__' :
             print("=" * wide)
             print(f"{'STATISTIC':^{wide}}")
             print("=" * wide)
-            print()
             while True :
                 print("1. Overall Statistic")
                 print("2. Weather Statistic")
@@ -61,6 +61,11 @@ if __name__ == '__main__' :
                 else :
                     print("The Input Not Match")
                     continue
+        elif user == "7" :
+            temperature_class(weather_hs)
         else :
             print("The Input Not Match!")
             continue
+
+if __name__ == '__main__' :
+    main()

@@ -1,5 +1,6 @@
 
 wide = 60
+#weather_stats
 def weather_stats(weather_hs) :
           
     country_stats = {}
@@ -37,7 +38,8 @@ def weather_stats(weather_hs) :
             print("Again!")
             continue
     print()
-    
+
+#overall_stats
 def ovr_stats(weather_hs) :
     lenght = 40
 
@@ -70,7 +72,8 @@ def ovr_stats(weather_hs) :
     print(f"The Most Hottest Country is {country_ovr:>12}")
     print(f"Indonesia's Weather {max_weather:>18,.2f}°C")
     print("=" * lenght)
-    
+
+#statistic by cities
 def cities_stats (weather_hs) :
     
     city_stats = {}
@@ -99,7 +102,8 @@ def cities_stats (weather_hs) :
         average = city_stats[city] / city_count[city]
         print(f"{city:<20} {city_count[city]:>5} {average:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
     print("=" * wide) 
-    
+
+#Statistic by date 
 def date_stats(weather_hs) :
     
     wides = 40 
@@ -130,3 +134,18 @@ def date_stats(weather_hs) :
         average = date_stats[date] / date_count[date]
         print(f"{date:<10} {date_count[date]:>10} {average:>16,.2f}°C")
     print("=" * wides) 
+    
+def temperature_class(weather_hs) :
+    if len(weather_hs) == 0 :
+        print("Data Not Found")
+        return False
+    
+    temper_class = {}
+    cold_weather = 0
+    hot_country = ""
+    total_
+    for temper in weather_hs :
+        if temper['temperature'] > 24 :
+            hot_weather = temper['temperature']
+            hot_country = temper['city']
+            print(f"{hot_country} = {hot_weather}")
