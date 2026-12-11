@@ -143,9 +143,13 @@ def temperature_class(weather_hs) :
     temper_class = {}
     cold_weather = 0
     hot_country = ""
-    total_
+    total_weather = 0
+    total_numb = 0
     for temper in weather_hs :
+        total_weather += temper['temperature']
+        total_numb += 1
         if temper['temperature'] > 24 :
             hot_weather = temper['temperature']
             hot_country = temper['city']
+            avg_weather = total_weather / total_numb
             print(f"{hot_country} = {hot_weather}")
