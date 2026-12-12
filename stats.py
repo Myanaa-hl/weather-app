@@ -136,20 +136,28 @@ def date_stats(weather_hs) :
     print("=" * wides) 
     
 def temperature_class(weather_hs) :
+    wd = 40
     if len(weather_hs) == 0 :
         print("Data Not Found")
         return False
     
-    temper_class = {}
-    cold_weather = 0
-    hot_country = ""
-    total_weather = 0
-    total_numb = 0
-    for temper in weather_hs :
-        total_weather += temper['temperature']
-        total_numb += 1
-        if temper['temperature'] > 24 :
-            hot_weather = temper['temperature']
-            hot_country = temper['city']
-            avg_weather = total_weather / total_numb
-            print(f"{hot_country} = {hot_weather}")
+    city_weather = {}
+    city_ct = {}
+            
+    for ct in weather_hs :
+        city = ct['city'] 
+        temp = ct['temperature']
+        city_weather[city] = city_weather.get(city, 0) + temp
+        city_ct[city] = city_ct.get(city, 0) + 1
+            
+    print("=" * wd)
+    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print("=" * wd)
+    print(f"{'City':<20} {'Records':>5} {'Avg':>8}")
+    print("-" * wd)
+        
+    for city in city_weather :
+        average = city_weather[city] / city_ct[city]
+        if average > 24 :
+            print(f"{city:<20} {city_ct[city]:>5} {average:>8,.2f}°C")
+    print("=" * wd) 
