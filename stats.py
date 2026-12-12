@@ -153,7 +153,7 @@ def temperature_class(weather_hs) :
     print("=" * wd)
     print(f"{'WEATHER CLASSIFICATION':^{wd}}")
     print("=" * wd)
-    print(f"{'City':<15} {'Records':<10} {'Avg':>5} {'Class':>15}")
+    print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)
         
     for city in city_weather :
