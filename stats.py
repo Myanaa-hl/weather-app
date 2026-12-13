@@ -173,13 +173,9 @@ def hottest_cities(weather_hs) :
     if len(weather_hs) == 0 :
         print("The Data Not Found")
         
-    cities_hot = ""
-    max_cities = float("-inf")
-    min_cities = float("inf")
     city_max = {}
     count_max = {}
-    
-    
+    city_average = {}
     
     for hottest in weather_hs :
         cts = hottest['city']
@@ -188,6 +184,11 @@ def hottest_cities(weather_hs) :
         count_max[cts] = count_max.get(cts, 0) + 1
         
         
-    for cts in sorted(city_max) : 
+    for cts in city_max : 
         average_hot = city_max[cts] / count_max[cts]
-        print(f"{cts} = {average_hot:,.2f}")
+        city_average[cts] = average_hot
+    
+    hot = sorted(city_average.items(), key=lambda item : item[1], reverse=True)
+    
+    for city, avg in hot :
+        print(f"{city} = {avg:,.2f}")
