@@ -187,8 +187,7 @@ def hottest_cities(weather_hs) :
         city_max[cts] = city_max.get(cts, 0) + cts_temp
         count_max[cts] = count_max.get(cts, 0) + 1
         
-    for hot in city_max :
-        if hot['temperature'] > max_cities :
-            max_cities = hot['temperature']
-            cities_hot = hot['city']
-            print(f"{cities_hot} = {max_cities}")    
+        
+    for cts in sorted(city_max) : 
+        average_hot = city_max[cts] / count_max[cts]
+        print(f"{cts} = {average_hot:,.2f}")
