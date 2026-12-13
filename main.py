@@ -1,9 +1,10 @@
-from stats import weather_stats, ovr_stats, cities_stats, date_stats, temperature_class
+from stats import weather_stats, ovr_stats, cities_stats, date_stats, temperature_class, hottest_cities
 from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
 
 wide = 40
 def main() :
     weather_hs = weather_load()
+    
     
     print("=" * wide)
     print(f"{'WEATHER APP':^{wide}}")
@@ -17,6 +18,7 @@ def main() :
         print("5. Update (Opsional)")
         print("6. Statistic")
         print("7. Temperature Classification")
+        print("8. Cities Classification")
         
         print()
         user = input("Use Number: ").strip()
@@ -63,6 +65,8 @@ def main() :
                     continue
         elif user == "7" :
             temperature_class(weather_hs)
+        elif user == "8" :
+            hottest_cities(weather_hs)
         else :
             print("The Input Not Match!")
             continue

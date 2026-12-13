@@ -26,8 +26,8 @@ def weather_stats(weather_hs) :
     print("-" * wide)
     
     for land in country_stats :
-        average = country_stats[land] / country_count[land]
-        print(f"{land:<20} {country_count[land]:>5} {average:>8,.2f}°C {maxi[land]:>8,.2f}°C {minim[land]:>9,.2f}°C ")
+        average_country = country_stats[land] / country_count[land]
+        print(f"{land:<20} {country_count[land]:>5} {average_country:>8,.2f}°C {maxi[land]:>8,.2f}°C {minim[land]:>9,.2f}°C ")
     print("=" * wide) 
     
     while True :
@@ -99,8 +99,8 @@ def cities_stats (weather_hs) :
     print("-" * wide)
     
     for city in city_stats :
-        average = city_stats[city] / city_count[city]
-        print(f"{city:<20} {city_count[city]:>5} {average:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
+        average_cities = city_stats[city] / city_count[city]
+        print(f"{city:<20} {city_count[city]:>5} {average_cities:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
     print("=" * wide) 
 
 #Statistic by date 
@@ -119,8 +119,6 @@ def date_stats(weather_hs) :
     for dt in weather_hs :
         date = dt['date'] 
         temp = dt['temperature']
-        date_maxi[date] = max(date_maxi.get(date, temp), temp)
-        date_minim[date] = min(date_minim.get(date, temp), temp)
         date_stats[date] = date_stats.get(date, 0) + temp
         date_count[date] = date_count.get(date, 0) + 1
         
@@ -131,8 +129,8 @@ def date_stats(weather_hs) :
     print("-" * wides)
     
     for date in date_stats :
-        average = date_stats[date] / date_count[date]
-        print(f"{date:<10} {date_count[date]:>10} {average:>16,.2f}°C")
+        average_date = date_stats[date] / date_count[date]
+        print(f"{date:<10} {date_count[date]:>10} {average_date:>16,.2f}°C")
     print("=" * wides) 
     
 def temperature_class(weather_hs) :
@@ -150,12 +148,14 @@ def temperature_class(weather_hs) :
         city_weather[city] = city_weather.get(city, 0) + temp
         city_ct[city] = city_ct.get(city, 0) + 1
             
+        
     print("=" * wd)
     print(f"{'WEATHER CLASSIFICATION':^{wd}}")
     print("=" * wd)
     print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)
         
+    
     for city in city_weather :
         average = city_weather[city] / city_ct[city]
         if average < 10 :
@@ -164,6 +164,31 @@ def temperature_class(weather_hs) :
             category = ("Moderate")
         else :
             category = ("Hot")
+        
 
         print(f"{city:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}")
     print("=" * wd) 
+    
+def hottest_cities(weather_hs) :
+    if len(weather_hs) == 0 :
+        print("The Data Not Found")
+        
+    cities_hot = ""
+    max_cities = float("-inf")
+    min_cities = float("inf")
+    city_max = {}
+    count_max = {}
+    
+    
+    
+    for hottest in weather_hs :
+        cts = hottest['city']
+        cts_temp = hottest['temperature']
+        city_max[cts] = city_max.get(cts, 0) + cts_temp
+        count_max[cts] = count_max.get(cts, 0) + 1
+        
+    for hot in city_max :
+        if hot['temperature'] > max_cities :
+            max_cities = hot['temperature']
+            cities_hot = hot['city']
+            print(f"{cities_hot} = {max_cities}")    
