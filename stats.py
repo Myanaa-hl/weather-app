@@ -170,19 +170,25 @@ def temperature_class(weather_hs) :
     print("=" * wd) 
     
 def hottest_cities(weather_hs) :
+    wd = 40
     if len(weather_hs) == 0 :
         print("The Data Not Found")
         
     city_max = {}
     count_max = {}
     city_average = {}
-    
+
+    print("=" * wd)
+    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print("=" * wd)
+    print(f"{'City':<15} {'Avg':>22}")
+    print("-" * wd)
+   
     for hottest in weather_hs :
         cts = hottest['city']
         cts_temp = hottest['temperature']
         city_max[cts] = city_max.get(cts, 0) + cts_temp
         count_max[cts] = count_max.get(cts, 0) + 1
-        
         
     for cts in city_max : 
         average_hot = city_max[cts] / count_max[cts]
@@ -191,4 +197,6 @@ def hottest_cities(weather_hs) :
     hot = sorted(city_average.items(), key=lambda item : item[1], reverse=True)
     
     for city, avg in hot :
-        print(f"{city} = {avg:,.2f}")
+        print(f"{city:<15} {avg:>22,.2f}°C")
+    print("=" * wd)
+    
