@@ -72,6 +72,15 @@ def ovr_stats(weather_hs) :
     print(f"The Most Hottest Country is {country_ovr:>12}")
     print(f"Indonesia's Weather {max_weather:>18,.2f}°C")
     print("=" * lenght)
+    
+    while True :
+        quit = input("(quit for exit): ").lower().strip()
+        if quit == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
 
 #statistic by cities
 def cities_stats (weather_hs) :
@@ -102,6 +111,15 @@ def cities_stats (weather_hs) :
         average_cities = city_stats[city] / city_count[city]
         print(f"{city:<20} {city_count[city]:>5} {average_cities:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
     print("=" * wide) 
+    
+    while True :
+        quit = input("(quit for exit): ").lower().strip()
+        if quit == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
 
 #Statistic by date 
 def date_stats(weather_hs) :
@@ -114,8 +132,6 @@ def date_stats(weather_hs) :
         print("The Data Not Found")
         return False
         
-    date_maxi = {}
-    date_minim = {}
     for dt in weather_hs :
         date = dt['date'] 
         temp = dt['temperature']
@@ -132,6 +148,15 @@ def date_stats(weather_hs) :
         average_date = date_stats[date] / date_count[date]
         print(f"{date:<10} {date_count[date]:>10} {average_date:>16,.2f}°C")
     print("=" * wides) 
+    
+    while True :
+        quit = input("(quit for exit): ").lower().strip()
+        if quit == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
     
 def temperature_class(weather_hs) :
     wd = 50
@@ -168,6 +193,15 @@ def temperature_class(weather_hs) :
 
         print(f"{city:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}")
     print("=" * wd) 
+
+    while True :
+        quit = input("(quit for exit): ").lower().strip()
+        if quit == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
     
 def hottest_cities(weather_hs) :
     wd = 40
@@ -196,7 +230,15 @@ def hottest_cities(weather_hs) :
     
     hot = sorted(city_average.items(), key=lambda item : item[1], reverse=True)
     
-    for city, avg in hot :
+    for city, avg in hot:
         print(f"{city:<15} {avg:>22,.2f}°C")
     print("=" * wd)
-    
+
+    while True :
+        quit = input("(quit for exit): ").lower().strip()
+        if quit == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+    print()
