@@ -31,8 +31,8 @@ def weather_stats(weather_hs) :
     print("=" * wide) 
     
     while True :
-        quit = input("(quit for exit): ").lower().strip()
-        if quit == "quit" :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
             break
         else :
             print("Again!")
@@ -74,8 +74,8 @@ def ovr_stats(weather_hs) :
     print("=" * lenght)
     
     while True :
-        quit = input("(quit for exit): ").lower().strip()
-        if quit == "quit" :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
             break
         else :
             print("Again!")
@@ -113,8 +113,8 @@ def cities_stats (weather_hs) :
     print("=" * wide) 
     
     while True :
-        quit = input("(quit for exit): ").lower().strip()
-        if quit == "quit" :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
             break
         else :
             print("Again!")
@@ -150,13 +150,13 @@ def date_stats(weather_hs) :
     print("=" * wides) 
     
     while True :
-        quit = input("(quit for exit): ").lower().strip()
-        if quit == "quit" :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
             break
         else :
             print("Again!")
             continue
-    print()
+print()
     
 def temperature_class(weather_hs) :
     wd = 50
@@ -195,13 +195,13 @@ def temperature_class(weather_hs) :
     print("=" * wd) 
 
     while True :
-        quit = input("(quit for exit): ").lower().strip()
-        if quit == "quit" :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
             break
         else :
             print("Again!")
             continue
-    print()
+print()
     
 def hottest_cities(weather_hs) :
     wd = 40
@@ -215,7 +215,7 @@ def hottest_cities(weather_hs) :
     print("=" * wd)
     print(f"{'WEATHER CLASSIFICATION':^{wd}}")
     print("=" * wd)
-    print(f"{'City':<15} {'Avg':>22}")
+    print(f"{'No':<5} {'City':<10} {'Records':<8} {'Avg':>8}")
     print("-" * wd)
    
     for hottest in weather_hs :
@@ -230,13 +230,13 @@ def hottest_cities(weather_hs) :
     
     hot = sorted(city_average.items(), key=lambda item : item[1], reverse=True)
     
-    for city, avg in hot:
-        print(f"{city:<15} {avg:>22,.2f}°C")
+    for number ,(city, avg) in enumerate(hot, 1):
+        print(f"{number:<5} {city[:12]:<12} {count_max[city]:>6} {avg:>10,.2f}°C")
     print("=" * wd)
 
     while True :
-        quit = input("(quit for exit): ").lower().strip()
-        if quit == "quit" :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
             break
         else :
             print("Again!")
