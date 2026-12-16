@@ -158,7 +158,7 @@ def date_stats(weather_hs) :
             continue
 print()
     
-def temperature_class(weather_hs) :
+def cold_class(weather_hs) :
     wd = 50
     if len(weather_hs) == 0 :
         print("Data Not Found")
@@ -173,24 +173,17 @@ def temperature_class(weather_hs) :
         city_weather[city] = city_weather.get(city, 0) + temp
         city_ct[city] = city_ct.get(city, 0) + 1
             
-        
     print("=" * wd)
     print(f"{'WEATHER CLASSIFICATION':^{wd}}")
     print("=" * wd)
     print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)
-        
+    
     for city in city_weather :
         average = city_weather[city] / city_ct[city]
         if average < 10 :
             category = ("Cold")
-            print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}")
-        elif average < 25 : 
-            category = ("Moderate")
-        else :
-            category = ("Hot")
-        
-        
+            print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}") 
     print("=" * wd) 
 
     while True :
@@ -201,8 +194,48 @@ def temperature_class(weather_hs) :
             print("Again!")
             continue
 print()
+
+def moderate_class(weather_hs) :
+    wd = 50
+    if len(weather_hs) == 0 :
+        print("Data Not Found")
+        return False
     
-def hottest_cities(weather_hs) :
+    city_weather = {}
+    city_ct = {}
+            
+    for ct in weather_hs :
+        city = ct['city'] 
+        temp = ct['temperature']
+        city_weather[city] = city_weather.get(city, 0) + temp
+        city_ct[city] = city_ct.get(city, 0) + 1
+            
+    print("=" * wd)
+    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print("=" * wd)
+    print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
+    print("-" * wd)
+    
+    for city in city_weather :
+        average = city_weather[city] / city_ct[city]    
+        if average < 25 : 
+            category = ("Moderate")
+            print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}") 
+    print("=" * wd) 
+
+    while True :
+        user_choice = input("(quit for exit): ").lower().strip()
+        if user_choice == "quit" :
+            break
+        else :
+            print("Again!")
+            continue
+print()        
+  
+
+
+    
+def overall_classification(weather_hs) :
     wd = 40
     if len(weather_hs) == 0 :
         print("The Data Not Found")

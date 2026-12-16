@@ -1,4 +1,4 @@
-from stats import weather_stats, ovr_stats, cities_stats, date_stats, temperature_class, hottest_cities
+from stats import weather_stats, ovr_stats, cities_stats, date_stats, cold_class, overall_classification
 from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
 
 
@@ -69,9 +69,9 @@ def main() :
         elif user == "6" :
             main_stats(weather_hs)
         elif user == "7" :
-            temperature_class(weather_hs)
+            cold_class(weather_hs)
         elif user == "8" :
-            hottest_cities(weather_hs)
+            overall_classification(weather_hs)
         else :
             print("The Input Not Match!")
             continue
