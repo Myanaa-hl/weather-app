@@ -150,3 +150,48 @@ def hottest_class(weather_hs) :
             print("Again!")
             continue
 print() 
+
+def most_search(weather_hs) :
+    wd = 40
+    
+    if len(weather_hs) == 0 :
+        print("The Data Not Found")
+        return False
+    
+    class_type = {}
+    most_class = float("-inf")
+    
+    
+    for classif in weather_hs :
+        search = classif['city']
+        class_type[search] = class_type.get(search, 0) + 1
+        if class_type[search] > most_class :
+            most_class = class_type[search]
+            most_date = classif['date']
+            most_country = classif['country']
+            most_city = classif['city']
+            most_latitude = float(classif['latitude'])
+            most_longitude = float(classif['longitude'])
+            most_temp = float(classif['temperature'])
+            most_humidity = int(classif['humidity'])
+            most_windy = float(classif['wind_speed'])
+
+    print("-" * wd)
+    print(f"{'MOST SEARCHING CITY':^{wd}}")
+    print("-" * wd)
+    print(f"{most_date}")
+    print()
+    print(f"Search      : {most_class}")
+    print(f"Country     : {most_country}")
+    print(f"City        : {most_city}")
+    print(f"Latitude    : {most_latitude}")
+    print(f"Longitude   : {most_longitude}")
+    print(f"Temperature : {most_temp}°C")
+    print(f"Humidity    : {most_humidity}%")
+    print(f"Wind_speed  : {most_windy}km/h")
+    print("-" * wd)
+    
+            
+   
+        
+        

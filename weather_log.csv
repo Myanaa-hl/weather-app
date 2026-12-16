@@ -63,7 +63,6 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 2026/12/09,Indonesia,Malang,-7.9797,112.6304,26.9,77,6.7
 11/12/2026,Indonesia,Jakarta,-6.21462,106.84513,25.9,92,4.4
 11/12/2026,Norway,Tromsø,69.6489,18.95508,-1.1,65,4.7
-11/12/2026,Indonesia,Makassar,-5.14861,119.43194,25.8,96,3.0
 11/12/2026,United Kingdom,London,51.50853,-0.12574,10.1,91,14.8
 11/12/2026,United Kingdom,Oxford,51.75222,-1.25596,10.2,82,16.2
 11/12/2026,Norway,Bergen,60.39299,5.32415,2.1,94,10.4
@@ -82,3 +81,9 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 15/12/2026,Germany,Munich,48.13743,11.57549,5.7,81,13.2
 16/12/2026,United Kingdom,Oxford,51.75222,-1.25596,11.5,87,23.0
 16/12/2026,Indonesia,Bogor,-6.59444,106.78917,27.2,89,1.2
+17/12/2026,Malaysia,Kuala Lumpur,3.1412,101.68653,25.2,98,2.6
+17/12/2026,Sweden,Uppsala,59.85882,17.63889,3.6,98,10.1
+17/12/2026,United Kingdom,London,51.50853,-0.12574,8.1,92,8.6
+17/12/2026,Norway,Bergen,60.39299,5.32415,4.8,90,7.9
+17/12/2026,Indonesia,Makassar,-5.14861,119.43194,25.6,99,7.1
+17/12/2026,Indonesia,Jakarta,-6.21462,106.84513,25.5,96,2.2
