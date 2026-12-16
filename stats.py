@@ -27,7 +27,7 @@ def weather_stats(weather_hs) :
     
     for land in country_stats :
         average_country = country_stats[land] / country_count[land]
-        print(f"{land:<20} {country_count[land]:>5} {average_country:>8,.2f}°C {maxi[land]:>8,.2f}°C {minim[land]:>9,.2f}°C ")
+        print(f"{land[:20]:<20} {country_count[land]:>5} {average_country:>8,.2f}°C {maxi[land]:>8,.2f}°C {minim[land]:>9,.2f}°C ")
     print("=" * wide) 
     
     while True :
@@ -109,7 +109,7 @@ def cities_stats (weather_hs) :
     
     for city in city_stats :
         average_cities = city_stats[city] / city_count[city]
-        print(f"{city:<20} {city_count[city]:>5} {average_cities:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
+        print(f"{city[:20]:<20} {city_count[city]:>5} {average_cities:>8,.2f}°C {city_maxi[city]:>8,.2f}°C {city_minim[city]:>9,.2f}°C ")
     print("=" * wide) 
     
     while True :
@@ -180,18 +180,17 @@ def temperature_class(weather_hs) :
     print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)
         
-    
     for city in city_weather :
         average = city_weather[city] / city_ct[city]
         if average < 10 :
             category = ("Cold")
+            print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}")
         elif average < 25 : 
             category = ("Moderate")
         else :
             category = ("Hot")
         
-
-        print(f"{city:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}")
+        
     print("=" * wd) 
 
     while True :
@@ -213,9 +212,9 @@ def hottest_cities(weather_hs) :
     city_average = {}
 
     print("=" * wd)
-    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print(f"{' HOT TO COLD':^{wd}}")
     print("=" * wd)
-    print(f"{'No':<5} {'City':<10} {'Records':<8} {'Avg':>8}")
+    print(f"{'No':<5} {'City':<12} {'Records':>8} {'Avg':>12}")
     print("-" * wd)
    
     for hottest in weather_hs :
@@ -231,7 +230,7 @@ def hottest_cities(weather_hs) :
     hot = sorted(city_average.items(), key=lambda item : item[1], reverse=True)
     
     for number ,(city, avg) in enumerate(hot, 1):
-        print(f"{number:<5} {city[:12]:<12} {count_max[city]:>6} {avg:>10,.2f}°C")
+        print(f"{number:<5} {city[:12]:<12} {count_max[city]:>6} {avg:>12,.2f}°C")
     print("=" * wd)
 
     while True :
