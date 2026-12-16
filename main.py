@@ -45,7 +45,8 @@ def main_classification(weather_hs) :
         print("2. Cold Weather")
         print("3. Moderate Weather")
         print("4. Hot Weather")
-        print("5. Quit")
+        print("5. Most Search")
+        print("6. Quit")
         print()
         
         weather_input = input("Use Number: ")
@@ -59,6 +60,8 @@ def main_classification(weather_hs) :
         elif weather_input == "4" :
             hottest_class(weather_hs)
         elif weather_input == "5" :
+            most_search(weather_hs)
+        elif weather_input == "6" :
             break
         else :
             print("The Input Not Match")
@@ -79,7 +82,6 @@ def main() :
         print("5. Update (Opsional)")
         print("6. Statistic")
         print("7. Weather Classification")
-        print("8. Most Searching")
         print()
         
         user = input("Use Number: ").strip()
@@ -101,8 +103,6 @@ def main() :
             main_stats(weather_hs)
         elif user == "7" :
             main_classification(weather_hs)
-        elif user == "8" :
-            most_search(weather_hs)
         else :
             print("The Input Not Match!")
             continue
