@@ -10,7 +10,7 @@ def overall_classification(weather_hs) :
     city_average = {}
 
     print("=" * wd)
-    print(f"{' HOT TO COLD':^{wd}}")
+    print(f"{'OVERALL':^{wd}}")
     print("=" * wd)
     print(f"{'No':<5} {'City':<12} {'Records':>8} {'Avg':>12}")
     print("-" * wd)
@@ -56,7 +56,7 @@ def cold_class(weather_hs) :
         city_ct[city] = city_ct.get(city, 0) + 1
             
     print("=" * wd)
-    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print(f"{'WEATHER CLASSIFICATION (COLD)':^{wd}}")
     print("=" * wd)
     print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)
@@ -93,7 +93,7 @@ def moderate_class(weather_hs) :
         city_ct[city] = city_ct.get(city, 0) + 1
             
     print("=" * wd)
-    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print(f"{'WEATHER CLASSIFICATION (MODERATE)':^{wd}}")
     print("=" * wd)
     print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)
@@ -130,7 +130,7 @@ def hottest_class(weather_hs) :
         city_ct[city] = city_ct.get(city, 0) + 1
             
     print("=" * wd)
-    print(f"{'WEATHER CLASSIFICATION':^{wd}}")
+    print(f"{'WEATHER CLASSIFICATION(HOT)':^{wd}}")
     print("=" * wd)
     print(f"{'City':<15}{'Records':<10}  {'Avg':>5} {'Class':>17}")
     print("-" * wd)

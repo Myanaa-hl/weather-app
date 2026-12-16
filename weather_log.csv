@@ -80,3 +80,5 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 14/12/2026,United Kingdom,Oxford,51.75222,-1.25596,7.1,87,11.5
 15/12/2026,Indonesia,Makassar,-5.14861,119.43194,26.1,95,6.5
 15/12/2026,Germany,Munich,48.13743,11.57549,5.7,81,13.2
+16/12/2026,United Kingdom,Oxford,51.75222,-1.25596,11.5,87,23.0
+16/12/2026,Indonesia,Bogor,-6.59444,106.78917,27.2,89,1.2
