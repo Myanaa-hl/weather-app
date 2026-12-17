@@ -86,7 +86,7 @@ def weather_load() :
                     "latitude" : float(row['latitude']),
                     "longitude" : float(row['longitude']),
                     "temperature" : float(row['temperature']),
-                    "humidity" : int(row['humidity']),
+                    "humidity" : float(row['humidity']),
                     "wind_speed" : float(row['wind_speed'])
                 })
     except FileNotFoundError :

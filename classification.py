@@ -163,7 +163,7 @@ def most_search(weather_hs) :
     
     
     for classif in weather_hs :
-        search = classif['city']
+        search = classif['country'], classif['city']
         class_type[search] = class_type.get(search, 0) + 1
         if class_type[search] > most_class :
             most_class = class_type[search]
@@ -173,11 +173,19 @@ def most_search(weather_hs) :
             most_latitude = float(classif['latitude'])
             most_longitude = float(classif['longitude'])
             most_temp = float(classif['temperature'])
-            most_humidity = int(classif['humidity'])
+            most_humidity = float(classif['humidity'])
             most_windy = float(classif['wind_speed'])
-
-    print("-" * wd)
+    
+    classific = sorted(class_type.items(), key=lambda item: item[1], reverse=True)
+    
+    print("=" * wd)
     print(f"{'MOST SEARCHING CITY':^{wd}}")
+    print("=" * wd)
+    print(f"{'No':<5} {'Country':<15} {'City':<10} {'Search':>7}")
+    print("-" * wd)
+    for number, ((country, city), frequency) in enumerate(classific[:3], 1) :
+        print(f"{number:<5} {country[:15]:<15} {city[:10]:<10} {frequency:>7}")
+
     print("-" * wd)
     print(f"{most_date}")
     print(f"Search          :   {most_class}x")
