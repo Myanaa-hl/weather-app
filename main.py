@@ -1,6 +1,6 @@
 from stats import weather_stats, ovr_stats, cities_stats, date_stats
 from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
-from classification import cold_class, overall_classification, moderate_class, hottest_class, most_search
+from classification import cold_class, overall_classification, moderate_class, hottest_class, most_search, comparing
 
 wide = 40
 def main_stats(weather_hs) :
@@ -82,6 +82,7 @@ def main() :
         print("5. Update (Opsional)")
         print("6. Statistic")
         print("7. Weather Classification")
+        print("8. Compare Cities")
         print()
         
         user = input("Use Number: ").strip()
@@ -103,6 +104,8 @@ def main() :
             main_stats(weather_hs)
         elif user == "7" :
             main_classification(weather_hs)
+        elif user == "8" :
+            comparing(weather_hs)
         else :
             print("The Input Not Match!")
             continue

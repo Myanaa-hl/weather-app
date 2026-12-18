@@ -1,4 +1,4 @@
-
+from weathers import normalize_text
 
 def overall_classification(weather_hs) :
     wd = 40
@@ -196,12 +196,43 @@ def most_search(weather_hs) :
     print(f"Humidity        :   {most_humidity}%")
     print(f"Wind_speed      :   {most_windy}km/h")
     print("=" * wd)
-    
 
 def comparing(weather_hs) :
     if len(weather_hs) == 0 :
         print("The Data Not Found")
         return False
-   
+    
+    while True :
         
+        user_compare = input("City: ").strip()
+        user_1compare = input("City: ").strip()
+        
+        for compare in weather_hs :
+            if normalize_text(compare['city']) == normalize_text(user_compare) :
+                print({compare['date']})
+                print(f"Country         :   {compare['country']}")
+                print(f"City            :   {compare['city']}")
+                print(f"Latitude        :   {compare['latitude']}")
+                print(f"Longitude       :   {compare['longitude']}")
+                print(f"Temperature     :   {compare['temperature']}")
+                print(f"Humidity        :   {compare['humidity']}")
+                print(f"Wind_Speed      :   {compare['wind_speed']}")
+            else :
+                print("The City Not Found")
+                return False
+        
+        for compare1 in weather_hs :
+            if normalize_text(compare1['city']) == normalize_text(user_1compare) :
+                print({compare1['date']})
+                print(f"Country         :   {compare1['country']}")
+                print(f"City            :   {compare1['city']}")
+                print(f"Latitude        :   {compare1['latitude']}")
+                print(f"Longitude       :   {compare1['longitude']}")
+                print(f"Temperature     :   {compare1['temperature']}")
+                print(f"Humidity        :   {compare1['humidity']}")
+                print(f"Wind_Speed      :   {compare1['wind_speed']}")
+            else :
+                print("The City Not Found")
+                return False                
+            
         
