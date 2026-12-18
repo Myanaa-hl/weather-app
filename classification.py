@@ -161,7 +161,6 @@ def most_search(weather_hs) :
     class_type = {}
     most_class = float("-inf")
     
-    
     for classif in weather_hs :
         search = classif['country'], classif['city']
         class_type[search] = class_type.get(search, 0) + 1
@@ -183,8 +182,8 @@ def most_search(weather_hs) :
     print("=" * wd)
     print(f"{'No':<5} {'Country':<15} {'City':<10} {'Search':>7}")
     print("-" * wd)
-    for number, ((country, city), frequency) in enumerate(classific[:3], 1) :
-        print(f"{number:<5} {country[:15]:<15} {city[:10]:<10} {frequency:>7}")
+    for number, ((country, city), frequency) in enumerate(classific[:5], 1) :
+        print(f"{number:<5} {country[:15]:<15} {city[:10]:<10} {frequency:>6}x")
 
     print("-" * wd)
     print(f"{most_date}")
@@ -196,9 +195,13 @@ def most_search(weather_hs) :
     print(f"Temperature     :   {most_temp}°C")
     print(f"Humidity        :   {most_humidity}%")
     print(f"Wind_speed      :   {most_windy}km/h")
-    print("-" * wd)
+    print("=" * wd)
     
-            
+
+def comparing(weather_hs) :
+    if len(weather_hs) == 0 :
+        print("The Data Not Found")
+        return False
    
         
         
