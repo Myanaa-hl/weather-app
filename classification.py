@@ -1,4 +1,24 @@
-from weathers import normalize_text
+import unicodedata
+
+def normalize_text(text) :
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(
+        char for  char in text if not unicodedata.combining(char)
+    )
+    
+    special_chars = {
+        "ø": "o",
+        "æ": "ae",
+        "å": "a",
+        "ß": "ss"
+    }
+    
+    text = "".join(
+        special_chars.get(char, char) for char in text
+    )
+    return text.casefold()
+
+
 
 def overall_classification(weather_hs) :
     wd = 40
@@ -200,16 +220,19 @@ def most_search(weather_hs) :
 def comparing(weather_hs) :
     if len(weather_hs) == 0 :
         print("The Data Not Found")
-        return False
+        return
     
     while True :
         
-        user_compare = input("City: ").strip()
-        user_1compare = input("City: ").strip()
+        user_compare = input("City: ").strip().title()
+        user_1compare = input("City: ").strip().title()
+        
+        found = False
         
         for compare in weather_hs :
-            if normalize_text(compare['city']) == normalize_text(user_compare) :
-                print({compare['date']})
+            if normalize_text(user_compare) == normalize_text(compare['city']) :
+                found = True
+                print(compare['date'])
                 print(f"Country         :   {compare['country']}")
                 print(f"City            :   {compare['city']}")
                 print(f"Latitude        :   {compare['latitude']}")
@@ -217,13 +240,12 @@ def comparing(weather_hs) :
                 print(f"Temperature     :   {compare['temperature']}")
                 print(f"Humidity        :   {compare['humidity']}")
                 print(f"Wind_Speed      :   {compare['wind_speed']}")
-            else :
-                print("The City Not Found")
-                return False
+        if not found :
+            print("The City Not Found")
         
         for compare1 in weather_hs :
             if normalize_text(compare1['city']) == normalize_text(user_1compare) :
-                print({compare1['date']})
+                print(compare1['date'])
                 print(f"Country         :   {compare1['country']}")
                 print(f"City            :   {compare1['city']}")
                 print(f"Latitude        :   {compare1['latitude']}")
@@ -231,8 +253,8 @@ def comparing(weather_hs) :
                 print(f"Temperature     :   {compare1['temperature']}")
                 print(f"Humidity        :   {compare1['humidity']}")
                 print(f"Wind_Speed      :   {compare1['wind_speed']}")
-            else :
-                print("The City Not Found")
-                return False                
+                found = True
+        if not found :
+            print("The City Not Found")
             
         
