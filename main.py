@@ -1,6 +1,6 @@
 from stats import weather_stats, ovr_stats, cities_stats, date_stats
-from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather
-from classification import cold_class, overall_classification, moderate_class, hottest_class, most_search, comparing
+from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather, comparing
+from classification import cold_class, overall_classification, moderate_class, hottest_class, most_search
 
 wide = 40
 def main_stats(weather_hs) :
