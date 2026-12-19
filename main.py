@@ -105,7 +105,7 @@ def main() :
         elif user == "7" :
             main_classification(weather_hs)
         elif user == "8" :
-            comparing(weather_hs)
+            comparing()
         else :
             print("The Input Not Match!")
             continue

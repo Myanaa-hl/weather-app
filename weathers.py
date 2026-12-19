@@ -250,22 +250,36 @@ def update_weather(weather_hs) :
     print("Update Success")
     return True
     
-def comparing(weather_hs) :
-    if len(weather_hs) == 0 :
-        print("The Data Not Found")
-        return
-    
+def comparing() :  
     while True :
         print("=" * wide)
         print(f"{'WEATHER COMPARE':^{wide}}")
         print("=" * wide)
-        print("Type Quit For Exit")
+        user_input = input("City 1: ").strip().title()
+        if not user_input :
+            print("City Cannot Be Empty!")
+            continue
+        times = time.strftime("%d/%m/%Y")
+        print(times)
+        place = get_coordinates(user_input)
+        if  place is None:
+            print("City Not Found")
+            continue
+        weather_data = get_weather(place['latitude'],place['longitude'])
+        if weather_data is None :
+            print("The Data Not Found")
+            continue
+        show_weather(place, weather_data['current'])
+        break
+        
+    while True :
+        print("=" * wide)
+        print(f"{'WEATHER COMPARE':^{wide}}")
+        print("=" * wide)
         user_input = input("Enter a City You Wanna Compare: ").strip().title()
         if not user_input :
             print("City Cannot Be Empty!")
             continue
-        if user_input == "Quit" :
-            break
         times = time.strftime("%d/%m/%Y")
         print(times)
         place = get_coordinates(user_input)
@@ -277,5 +291,16 @@ def comparing(weather_hs) :
         if weather_data1 is None :
             print("The Data Not Found")
             continue
-        show_weather(place, weather_data1['current'])
-        
+        show_weather(place, weather_data['current'])
+        break
+       
+    temp1 = weather_data['current']['temperature_2m']
+    temp2 = weather_data1['current']['temperature_2m']
+    
+    if temp1 > temp2 :
+        print("City 1 is Hotter Than City 2")
+    elif temp1 < temp2 :
+        print("City 2 is Hotter Than City 1")
+    else :
+        print("Both is The Same")
+    
