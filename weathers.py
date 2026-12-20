@@ -297,18 +297,25 @@ def comparing() :
         show_weather(place, weather_data1['current'])
         break
     
-    
+    humidity1 = weather_data['current']['relative_humidity_2m']
+    humidity2 = weather_data1['current']['relative_humidity_2m']    
+    wind1 = weather_data['current']['wind_speed_10m']
+    wind2 = weather_data1['current']['wind_speed_10m']    
     temp1 = weather_data['current']['temperature_2m']
     temp2 = weather_data1['current']['temperature_2m']
     
     print("=" * wide)
     print(f"{'COMPARISON':^{wide}}")
     print("=" * wide)
-    print(f"{'Criteria':<5} {city1} {city2} ")
+    print(f"{'Criteria':<5} {city1[:15]:>15} {city2[:15]:>15}")
+    print(f"{'Temperature':<5} {temp1[:12]:>12}°C {temp2[:12]:>12}°C")
+    print(f"{'Humidity':<5} {humidity1:>12}% {humidity2:>12}%")
+    print(f"{'Wind_Speed':<5} {wind1:>10}km/h {wind2:>10}km/h")
+    print("-" * wide)
     if temp1 > temp2 :
         print(" City 1 is Hotter Than City 2")
     elif temp1 < temp2 :
         print("City 2 is Hotter Than City 1")
     else :
         print("Both is The Same")
-    
+    print("-" * wide)
