@@ -272,6 +272,7 @@ def comparing() :
             print("The Data Not Found")
             continue
         show_weather(place, weather_data['current'])
+        city1 = place['name']
         break
         
     while True :
@@ -285,7 +286,7 @@ def comparing() :
         times = time.strftime("%d/%m/%Y")
         print(times)
         place = get_coordinates(user_input)
-        city2 = place['name']
+       
         if  place is None:
             print("City Not Found")
             continue
@@ -295,8 +296,11 @@ def comparing() :
             print("The Data Not Found")
             continue
         show_weather(place, weather_data1['current'])
+        city2 = place['name']
         break
     
+    
+   
     humidity1 = weather_data['current']['relative_humidity_2m']
     humidity2 = weather_data1['current']['relative_humidity_2m']    
     wind1 = weather_data['current']['wind_speed_10m']
@@ -308,14 +312,14 @@ def comparing() :
     print(f"{'COMPARISON':^{wide}}")
     print("=" * wide)
     print(f"{'Criteria':<5} {city1[:15]:>15} {city2[:15]:>15}")
-    print(f"{'Temperature':<5} {temp1[:12]:>12}°C {temp2[:12]:>12}°C")
-    print(f"{'Humidity':<5} {humidity1:>12}% {humidity2:>12}%")
-    print(f"{'Wind_Speed':<5} {wind1:>10}km/h {wind2:>10}km/h")
+    print(f"{'Temperature'[:10]:<10} {temp1:>12.1f}°C {temp2:>12.1f}°C")
+    print(f"{'Humidity'[:10]:<10} {humidity1:>13.1f}% {humidity2:>13.1f}%")
+    print(f"{'Wind_Speed'[:10]:<10} {wind1:>10.1f}km/h {wind2:>10.1f}km/h")
     print("-" * wide)
     if temp1 > temp2 :
-        print(" City 1 is Hotter Than City 2")
+        print(f" {city1} is Hotter Than {city2}")
     elif temp1 < temp2 :
-        print("City 2 is Hotter Than City 1")
+        print(f" {city2} is Hotter Than {city1}")
     else :
-        print("Both is The Same")
+        print("Both Have The Same Temperature")
     print("-" * wide)
