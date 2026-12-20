@@ -251,6 +251,7 @@ def update_weather(weather_hs) :
     return True
     
 def comparing() :  
+    
     while True :
         print("=" * wide)
         print(f"{'WEATHER COMPARE':^{wide}}")
@@ -262,6 +263,7 @@ def comparing() :
         times = time.strftime("%d/%m/%Y")
         print(times)
         place = get_coordinates(user_input)
+        city1 = place['name']
         if  place is None:
             print("City Not Found")
             continue
@@ -276,13 +278,14 @@ def comparing() :
         print("=" * wide)
         print(f"{'WEATHER COMPARE':^{wide}}")
         print("=" * wide)
-        user_input = input("Enter a City You Wanna Compare: ").strip().title()
+        user_input = input("City 2: ").strip().title()
         if not user_input :
             print("City Cannot Be Empty!")
             continue
         times = time.strftime("%d/%m/%Y")
         print(times)
         place = get_coordinates(user_input)
+        city2 = place['name']
         if  place is None:
             print("City Not Found")
             continue
@@ -291,14 +294,19 @@ def comparing() :
         if weather_data1 is None :
             print("The Data Not Found")
             continue
-        show_weather(place, weather_data['current'])
+        show_weather(place, weather_data1['current'])
         break
-       
+    
+    
     temp1 = weather_data['current']['temperature_2m']
     temp2 = weather_data1['current']['temperature_2m']
     
+    print("=" * wide)
+    print(f"{'COMPARISON':^{wide}}")
+    print("=" * wide)
+    print(f"{'Criteria':<5} {city1} {city2} ")
     if temp1 > temp2 :
-        print("City 1 is Hotter Than City 2")
+        print(" City 1 is Hotter Than City 2")
     elif temp1 < temp2 :
         print("City 2 is Hotter Than City 1")
     else :
