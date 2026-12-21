@@ -101,4 +101,8 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 19/12/2026,Switzerland,Geneva,46.20222,6.14569,6.9,79.0,3.8
 19/12/2026,Republic of Türkiye,Ankara,39.91987,32.85427,-3.1,89.0,3.8
 19/12/2026,Spain,Bilbao,43.26271,-2.92528,15.7,58.0,26.0
-21/12/2026,Sweden,Uppsala,59.85882,17.63889,2.8,97,10.1
+21/12/2026,Sweden,Uppsala,59.85882,17.63889,2.8,97.0,10.1
+22/12/2026,Denmark,Copenhagen,55.67594,12.56553,5.7,93,6.8
+22/12/2026,Sweden,Stockholm,59.32938,18.06871,3.0,87,11.2
+22/12/2026,Iceland,Svalbardseyri,65.74107,-18.07744,1.6,95,32.8
+22/12/2026,France,Paris,48.85341,2.3488,7.4,90,14.8

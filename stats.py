@@ -49,6 +49,7 @@ def ovr_stats(weather_hs) :
     total_temp = 0
     total_ovr = 0
     country_ovr = ""
+    min_ovr = ""
     max_weather = float("-inf")
     min_weather = float("inf")
     print("=" * lenght)
@@ -62,6 +63,7 @@ def ovr_stats(weather_hs) :
            country_ovr = overall['country']
        if overall['temperature'] < min_weather :
            min_weather = overall['temperature']
+           min_ovr = overall['country']
     avg_overall = total_temp / total_ovr
     print(f"Total Records {total_ovr:>19} Search")
     print(f"Total Temperature Overall {total_temp:>12,.2f}°C")
@@ -70,7 +72,10 @@ def ovr_stats(weather_hs) :
     print(f"Average Overall {avg_overall:>22,.2f}°C")
     print("-" * lenght)
     print(f"The Most Hottest Country is {country_ovr:>12}")
-    print(f"Indonesia's Weather {max_weather:>18,.2f}°C")
+    print(f"{country_ovr}'s Weather {max_weather:>18,.2f}°C")
+    print("-" * lenght)
+    print(f"The Most Coldest Country is {min_ovr:>12}")
+    print(f"{min_ovr}'s Weather {min_weather:>18,.2f}°C")
     print("=" * lenght)
     
     while True :
