@@ -320,11 +320,18 @@ def comparing() :
         print(f" {city2} is Hotter Than {city1} ")
     else :
         print("Both Have The Same Temperature")
-    
+    print("-" * wide)
     if humidity1 > humidity2 :
         print(f" {city1} is More Humid Than {city2} ")
     elif humidity1 < humidity2 :
         print(f" {city2} is More Humid Than {city1} ")
     else :
         print("Both Have The Same Humidity")
+    print("-" * wide)
+    if wind1 > wind2 :
+        print(f" {city1} is More Windy Than {city2} ")
+    elif wind1 < wind2 :
+        print(f" {city2} is More Windy Than {city1} ")
+    else :
+        print("Both Have The Same Wind Speed")
     print("=" * wide)
