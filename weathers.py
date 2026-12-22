@@ -253,85 +253,95 @@ def update_weather(weather_hs) :
 def comparing() :  
     
     while True :
-        print("=" * wide)
-        print(f"{'WEATHER COMPARE':^{wide}}")
-        print("=" * wide)
-        user_input = input("City 1: ").strip().title()
-        if not user_input :
-            print("City Cannot Be Empty!")
-            continue
-        times = time.strftime("%d/%m/%Y")
-        print(times)
-        place = get_coordinates(user_input)
-        city1 = place['name']
-        if  place is None:
-            print("City Not Found")
-            continue
-        weather_data = get_weather(place['latitude'],place['longitude'])
-        if weather_data is None :
-            print("The Data Not Found")
-            continue
-        show_weather(place, weather_data['current'])
-        city1 = place['name']
-        break
-        
-    while True :
-        print("=" * wide)
-        print(f"{'WEATHER COMPARE':^{wide}}")
-        print("=" * wide)
-        user_input = input("City 2: ").strip().title()
-        if not user_input :
-            print("City Cannot Be Empty!")
-            continue
-        times = time.strftime("%d/%m/%Y")
-        print(times)
-        place = get_coordinates(user_input)
-       
-        if  place is None:
-            print("City Not Found")
-            continue
-        
-        weather_data1 = get_weather(place['latitude'],place['longitude'])
-        if weather_data1 is None :
-            print("The Data Not Found")
-            continue
-        show_weather(place, weather_data1['current'])
-        city2 = place['name']
-        break
     
-    humidity1 = weather_data['current']['relative_humidity_2m']
-    humidity2 = weather_data1['current']['relative_humidity_2m']    
-    wind1 = weather_data['current']['wind_speed_10m']
-    wind2 = weather_data1['current']['wind_speed_10m']    
-    temp1 = weather_data['current']['temperature_2m']
-    temp2 = weather_data1['current']['temperature_2m']
+        while True :
+            print("=" * wide)
+            print(f"{'WEATHER COMPARE 1':^{wide}}")
+            print("=" * wide)
+            user_input = input("City 1: ").strip().title()
+            if not user_input :
+                print("City Cannot Be Empty!")
+                continue
+            times = time.strftime("%d/%m/%Y")
+            print(times)
+            place = get_coordinates(user_input)
+            city1 = place['name']
+            if  place is None:
+                print("City Not Found")
+                continue
+            weather_data = get_weather(place['latitude'],place['longitude'])
+            if weather_data is None :
+                print("The Data Not Found")
+                continue
+            show_weather(place, weather_data['current'])
+            city1 = place['name']
+            break
+            
+        while True :
+            print("=" * wide)
+            print(f"{'WEATHER COMPARE 2':^{wide}}")
+            print("=" * wide)
+            user_input = input("City 2: ").strip().title()
+            if not user_input :
+                print("City Cannot Be Empty!")
+                continue
+            times = time.strftime("%d/%m/%Y")
+            print(times)
+            place = get_coordinates(user_input)
+        
+            if  place is None:
+                print("City Not Found")
+                continue
+            
+            weather_data1 = get_weather(place['latitude'],place['longitude'])
+            if weather_data1 is None :
+                print("The Data Not Found")
+                continue
+            show_weather(place, weather_data1['current'])
+            city2 = place['name']
+            break
+        
+        humidity1 = weather_data['current']['relative_humidity_2m']
+        humidity2 = weather_data1['current']['relative_humidity_2m']    
+        wind1 = weather_data['current']['wind_speed_10m']
+        wind2 = weather_data1['current']['wind_speed_10m']    
+        temp1 = weather_data['current']['temperature_2m']
+        temp2 = weather_data1['current']['temperature_2m']
     
-    print("=" * wide)
-    print(f"{'COMPARISON':^{wide}}")
-    print("=" * wide)
-    print(f"{'Criteria':<5} {city1[:15]:>15} {city2[:15]:>15}")
-    print(f"{'Temperature'[:10]:<10} {temp1:>12.1f}°C {temp2:>12.1f}°C")
-    print(f"{'Humidity'[:10]:<10} {humidity1:>13.1f}% {humidity2:>13.1f}%")
-    print(f"{'Wind_Speed'[:10]:<10} {wind1:>10.1f}km/h {wind2:>10.1f}km/h")
-    print("-" * wide)
-    if temp1 > temp2 :
-        print(f" {city1} is Hotter Than {city2} ")
-    elif temp1 < temp2 :
-        print(f" {city2} is Hotter Than {city1} ")
-    else :
-        print("Both Have The Same Temperature")
-    print("-" * wide)
-    if humidity1 > humidity2 :
-        print(f" {city1} is More Humid Than {city2} ")
-    elif humidity1 < humidity2 :
-        print(f" {city2} is More Humid Than {city1} ")
-    else :
-        print("Both Have The Same Humidity")
-    print("-" * wide)
-    if wind1 > wind2 :
-        print(f" {city1} is More Windy Than {city2} ")
-    elif wind1 < wind2 :
-        print(f" {city2} is More Windy Than {city1} ")
-    else :
-        print("Both Have The Same Wind Speed")
-    print("=" * wide)
+        if city1 == city2 :
+            print("The City is The Same")
+            continue
+        elif city2 == city1 :
+            print("The City is The Same")
+            continue
+        else :    
+            print("=" * wide)
+            print(f"{'COMPARISON':^{wide}}")
+            print("=" * wide)
+            print(f"{'Criteria':<5} {city1[:15]:>15} {city2[:15]:>15}")
+            print(f"{'Temperature'[:10]:<10} {temp1:>12.1f}°C {temp2:>12.1f}°C")
+            print(f"{'Humidity'[:10]:<10} {humidity1:>13.1f}% {humidity2:>13.1f}%")
+            print(f"{'Wind_Speed'[:10]:<10} {wind1:>10.1f}km/h {wind2:>10.1f}km/h")
+            print("-" * wide)
+            if temp1 > temp2 :
+                print(f" {city1} is Hotter Than {city2} ")
+            elif temp1 < temp2 :
+                print(f" {city2} is Hotter Than {city1} ")
+            else :
+                print("Both Have The Same Temperature")
+            print("-" * wide)
+            if humidity1 > humidity2 :
+                print(f" {city1} is More Humid Than {city2} ")
+            elif humidity1 < humidity2 :
+                print(f" {city2} is More Humid Than {city1} ")
+            else :
+                print("Both Have The Same Humidity")
+            print("-" * wide)
+            if wind1 > wind2 :
+                print(f" {city1} is More Windy Than {city2} ")
+            elif wind1 < wind2 :
+                print(f" {city2} is More Windy Than {city1} ")
+            else :
+                print("Both Have The Same Wind Speed")
+            print("=" * wide) 
+        break
