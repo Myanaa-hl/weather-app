@@ -75,7 +75,7 @@ def ovr_stats(weather_hs) :
     print(f"{country_ovr}'s Weather {max_weather:>18,.2f}°C")
     print("-" * lenght)
     print(f"The Most Coldest Country is {min_ovr:>12}")
-    print(f"{min_ovr}'s Weather {min_weather:>18,.2f}°C")
+    print(f"{min_ovr}'s Weather {min_weather:>21,.2f}°C")
     print("=" * lenght)
     
     while True :

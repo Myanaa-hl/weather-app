@@ -343,5 +343,15 @@ def comparing() :
                 print(f" {city2} is More Windy Than {city1} ")
             else :
                 print("Both Have The Same Wind Speed")
-            print("=" * wide) 
-        break
+            print("=" * wide)    
+
+        while True :
+            repeat = input("Again?? [y/n] : ").lower().strip()
+            if repeat == "y" :
+                break
+            elif repeat == "n" :
+                return
+            else :
+                print("[y/n]!!")
+                continue
+            
