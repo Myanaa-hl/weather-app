@@ -49,6 +49,8 @@ def ovr_stats(weather_hs) :
     
     total_temp = 0
     total_ovr = 0
+    total_wind = 0
+    
     country_ovr = ""
     min_ovr = ""
     max_wind = float("-inf")
@@ -63,6 +65,8 @@ def ovr_stats(weather_hs) :
     for overall in weather_hs :
        total_ovr += 1
        total_temp += overall['temperature']
+       total_wind += overall['wind_speed']
+       
        if overall['temperature'] > max_weather :
            max_weather = overall['temperature']
            country_ovr = overall['country']
@@ -76,20 +80,28 @@ def ovr_stats(weather_hs) :
            min_wind = overall['wind_speed']
            wind_miname = overall['country']
     avg_overall = total_temp / total_ovr
+    avg_wind = total_wind / total_ovr
+    
+    print("Temperature")
     print(f"Total Records {total_ovr:>19} Search")
     print(f"Total Temperature Overall {total_temp:>12,.2f}°C")
     print(f"Overall Maximum Weather {max_weather:>14,.2f}°C")
     print(f"Overall Minimum Weather {min_weather:>14,.2f}°C")
     print(f"Average Overall {avg_overall:>22,.2f}°C")
-    print("-" * lenght)
-    print(f"Overall Maximum Wind Speed {max_wind:>10}km/h")
-    print(f"Overall Minimum Wind Speed {min_wind:>10}km/h")
-    print("-" * lenght)
+    print("-" * 25)
     print(f"The Most Hottest Country is {country_ovr:>12}")
     print(f"{country_ovr}'s Weather {max_weather:>18,.2f}°C")
-    print("-" * lenght)
+    print("-" * 25)
     print(f"The Most Coldest Country is {min_ovr:>12}")
-    print(f"{min_ovr}'s Weather {min_weather:>21,.2f}°C")
+    print(f"{min_ovr}'s Weather {min_weather:>20,.2f}°C")
+    print("-" * lenght)
+    print("Wind Speed")
+    print(f"Overall Maximum Wind Speed {max_wind:>9}km/h")
+    print(f"Overall Minimum Wind Speed {min_wind:>9}km/h")
+    print(f"Average Overall Wind Speed {avg_wind:>9,.2f}km/h")
+    print("-" * 25)
+    print(f"The Most Windy Country is {wind_name:>14}")
+    print(f"{wind_name}'s Wind Speed {max_wind:>16}km/h")
     print("=" * lenght)
     
     while True :
