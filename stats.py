@@ -45,20 +45,27 @@ def ovr_stats(weather_hs) :
 
     if len(weather_hs) == 0 :
         print("The Data Not Found")
-    
-    
+        return False
+
     total_temp = 0
     total_ovr = 0
     total_wind = 0
-    
+    total_humid = 0
+    #temp
     country_ovr = ""
     min_ovr = ""
     max_wind = float("-inf")
     min_wind = float("inf")
+    #windy
     wind_name = ""
     wind_miname = ""
     max_weather = float("-inf")
     min_weather = float("inf")
+    #humid
+    min_humid_name = ""
+    max_humid_name = ""
+    max_humid = float("-inf")
+    min_humid = float("inf")
     print("=" * lenght)
     print(f"{'OVERALL STATISTIC':^{lenght}}")
     print("=" * lenght)
@@ -66,6 +73,7 @@ def ovr_stats(weather_hs) :
        total_ovr += 1
        total_temp += overall['temperature']
        total_wind += overall['wind_speed']
+       total_humid += overall['humidity']
        
        if overall['temperature'] > max_weather :
            max_weather = overall['temperature']
@@ -79,10 +87,18 @@ def ovr_stats(weather_hs) :
        if overall['wind_speed'] < min_wind :
            min_wind = overall['wind_speed']
            wind_miname = overall['country']
+       if overall['humidity'] > max_humid :
+           max_humid = overall['humidity']
+           max_humid_name = overall['country']
+       if overall['humidity'] < min_humid :
+           min_humid = overall['humdity']
+           min_humid_name = overall['country']
+    
+    avg_humid = total_humid / total_ovr
     avg_overall = total_temp / total_ovr
     avg_wind = total_wind / total_ovr
     
-    print("Temperature")
+    print("Temperature :")
     print(f"Total Records {total_ovr:>19} Search")
     print(f"Total Temperature Overall {total_temp:>12,.2f}°C")
     print(f"Overall Maximum Weather {max_weather:>14,.2f}°C")
@@ -95,13 +111,22 @@ def ovr_stats(weather_hs) :
     print(f"The Most Coldest Country is {min_ovr:>12}")
     print(f"{min_ovr}'s Weather {min_weather:>20,.2f}°C")
     print("-" * lenght)
-    print("Wind Speed")
+    print("Wind Speed :")
     print(f"Overall Maximum Wind Speed {max_wind:>9}km/h")
     print(f"Overall Minimum Wind Speed {min_wind:>9}km/h")
     print(f"Average Overall Wind Speed {avg_wind:>9,.2f}km/h")
     print("-" * 25)
     print(f"The Most Windy Country is {wind_name:>14}")
     print(f"{wind_name}'s Wind Speed {max_wind:>16}km/h")
+    print("-" * 25)
+    print(f"The Less Windy Country is {wind_miname:>14}")
+    print(f"{wind_miname}'s Wind Speed {min_wind:>11}km/h")
+    print("-" * lenght)
+    print("Humidity :")
+    print(f"Overall Maximum Humidity {max_humid:>10,.0f}%")
+    print(f"Overall Minimum Humidity {min_humid:>10,.0f}")
+    print(f"The Most Humid Country is {max_humid_name:>14}")
+    print(f"{max_humid_name}'s Humidity {max_humid:>13,.0f}%")
     print("=" * lenght)
     
     while True :
