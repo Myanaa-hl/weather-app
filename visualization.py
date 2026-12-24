@@ -5,7 +5,6 @@ def temperature_chart(weather_hs) :
     cities = []
     temperatures = []
 
-  
     cities_count = {}
     temperature_count = {}
     for weather in weather_hs :
@@ -21,14 +20,13 @@ def temperature_chart(weather_hs) :
         cities.append(city)
         temperatures.append(average)
     
-    plt.figure(figsize=(12, 6))
-    plt.xticks(rotation=60, ha='right')
+    plt.figure(figsize=(12, max(8, len(cities) * 0.33)))
     plt.tight_layout()
     
-    plt.barh(cities[:5], temperatures[:5])
+    plt.barh(cities[:15], temperatures[:15], height=0.55)
     
     plt.title("City Temperature")
-    plt.xlabel("Cities")
-    plt.ylabel("Temperature (°C)")
+    plt.ylabel("Cities")
+    plt.xlabel("Temperature (°C)")
 
     plt.show()
