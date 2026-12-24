@@ -1,6 +1,7 @@
 from stats import weather_stats, ovr_stats, cities_stats, date_stats
 from weathers import weather, weather_load, weather_save, history_weather, search_weather, delete_weather, update_weather, comparing
 from classification import cold_class, overall_classification, moderate_class, hottest_class, most_search
+from visualization import temperature_chart
 
 wide = 40
 def main_stats(weather_hs) :
@@ -83,6 +84,7 @@ def main() :
         print("6. Statistic")
         print("7. Weather Classification")
         print("8. Compare Cities")
+        print("9. Temperatures Chart")
         print()
         
         user = input("Use Number: ").strip()
@@ -106,6 +108,8 @@ def main() :
             main_classification(weather_hs)
         elif user == "8" :
             comparing()
+        elif user == "9" :
+            temperature_chart(weather_hs)
         else :
             print("The Input Not Match!")
             continue

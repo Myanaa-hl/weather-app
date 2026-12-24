@@ -1,12 +1,16 @@
 import matplotlib.pyplot as plt
 
-cities = ["Jakarta", "London", "Tokyo", "Makassar"]
-temperatures = [30, 12, 18, 32]
+def temperature_chart(weather_hs) :
+    
+    cities = []
+    temperatures = []
 
-plt.plot(cities, temperatures)
+    for weather in weather_hs :
+        cities.append(weather['city'])
+        temperatures.append(weather['temperature'])
+    
+    plt.title("City Temperature")
+    plt.xlabel("Cities")
+    plt.ylabel("Temperature (°C)")
 
-plt.title("City Temperature")
-plt.xlabel("Cities")
-plt.ylabel("Temperature (°C)")
-
-plt.show()
+    plt.show()
