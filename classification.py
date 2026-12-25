@@ -105,6 +105,9 @@ def moderate_class(weather_hs) :
         print("Data Not Found")
         return False
     
+    moderate_cities = []
+    mdrt_temperature = []
+    
     city_weather = {}
     city_ct = {}
             
@@ -125,7 +128,27 @@ def moderate_class(weather_hs) :
         if average < 25 : 
             category = ("Moderate")
             print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}") 
-    print("=" * wd) 
+            moderate_cities.append(city)
+            mdrt_temperature.append(average)
+    print("=" * wd)
+    
+    while True :
+        user_choice = input("Do you Want to See the Visualization?? [y/n]: ").lower().strip()
+        if user_choice == "y" :
+            plt.figure(figsize=(7, max(8, len(moderate_cities) * 0.33)))
+            plt.barh(moderate_cities, mdrt_temperature)
+            plt.title("Hottest City")
+            plt.xlabel("Temperature (°C)")
+            plt.ylabel("City")
+            plt.tight_layout()
+            plt.savefig("avg_temperature.png", dpi=120)
+            plt.show()  
+            break
+        elif user_choice == "n" :
+            break
+        else :
+            print("[y/n]!!")
+            continue
 
     while True :
         user_choice = input("(quit for exit): ").lower().strip()
