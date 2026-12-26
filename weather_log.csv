@@ -106,6 +106,13 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 22/12/2026,Sweden,Stockholm,59.32938,18.06871,3.0,87.0,11.2
 22/12/2026,Iceland,Svalbardseyri,65.74107,-18.07744,1.6,95.0,32.8
 22/12/2026,France,Paris,48.85341,2.3488,7.4,90.0,14.8
-23/12/2026,United Kingdom,Manchester,53.48095,-2.23743,5.6,84,6.1
-23/12/2026,United States,Lapland,39.90504,-86.90279,12.9,82,28.7
-23/12/2026,Finland,Rovaniemi,66.49897,25.68867,-9.2,95,4.7
+23/12/2026,United Kingdom,Manchester,53.48095,-2.23743,5.6,84.0,6.1
+23/12/2026,United States,Lapland,39.90504,-86.90279,12.9,82.0,28.7
+23/12/2026,Finland,Rovaniemi,66.49897,25.68867,-9.2,95.0,4.7
+27/12/2026,Indonesia,Jakarta,-6.21462,106.84513,25.4,87,9.7
+27/12/2026,United States,Essex,39.30927,-76.47496,8.4,41,7.7
+27/12/2026,United Kingdom,Northampton,52.25,-0.88333,5.8,83,16.2
+27/12/2026,Indonesia,Makassar,-5.14861,119.43194,25.0,95,6.2
+27/12/2026,United Kingdom,Oxford,51.75222,-1.25596,6.1,85,17.6
+27/12/2026,Norway,Tromsø,69.6489,18.95508,3.4,68,13.7
+27/12/2026,Norway,Bergen,60.39299,5.32415,6.3,95,1.8

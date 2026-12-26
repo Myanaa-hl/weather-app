@@ -70,6 +70,8 @@ def cold_class(weather_hs) :
     
     city_weather = {}
     city_ct = {}
+    cold_cities = []
+    cold_temperature = []
             
     for ct in weather_hs :
         city = ct['city'] 
@@ -88,7 +90,23 @@ def cold_class(weather_hs) :
         if average < 10 :
             category = ("Cold")
             print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}") 
+            cold_cities.append(city)
+            cold_temperature.append(average)
     print("=" * wd) 
+
+    while True :
+        user_input = input("Do You Want to See the Visualization?? [y/n]: ")
+        if user_input == "y" :
+            
+            plt.figure(figsize=(7, max(8, len(cold_cities) * 0.33)))
+            plt.barh(cold_cities, cold_temperature)
+            plt.title("Coldest City")
+            plt.xlabel("Temperature (°C)")
+            plt.ylabel("City")
+            plt.tight_layout()
+            plt.savefig("Cold_temperature.png", dpi =120)
+            plt.show()  
+            break       
 
     while True :
         user_choice = input("(quit for exit): ").lower().strip()

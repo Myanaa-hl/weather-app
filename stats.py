@@ -131,7 +131,7 @@ def ovr_stats(weather_hs) :
     print(f"{max_humid_name}'s Humidity {max_humid:>13,.0f}%")
     print("-" * 25)
     print(f"The Less Humid Country is {min_humid_name:>14}")
-    print(f"{min_humid_name}'s Humidity {min_humid:>21,.0f}%")
+    print(f"{min_humid_name}'s Humidity {min_humid:>14,.0f}%")
     print("=" * lenght)
     
     while True :
