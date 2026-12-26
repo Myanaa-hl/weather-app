@@ -99,10 +99,12 @@ def cold_class(weather_hs) :
         if user_input == "y" :
             
             plt.figure(figsize=(7, max(8, len(cold_cities) * 0.33)))
-            plt.barh(cold_cities, cold_temperature)
+            plt.barh(cold_cities, cold_temperature, color="darkblue")
             plt.title("Coldest City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
+            
+            plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
             plt.tight_layout()
             plt.savefig("Cold_temperature.png", dpi =120)
             plt.show()  
@@ -143,7 +145,7 @@ def moderate_class(weather_hs) :
     
     for city in city_weather :
         average = city_weather[city] / city_ct[city]    
-        if average < 25 : 
+        if 10 <= average < 25 : 
             category = ("Moderate")
             print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}") 
             moderate_cities.append(city)
@@ -154,10 +156,12 @@ def moderate_class(weather_hs) :
         user_choice = input("Do you Want to See the Visualization?? [y/n]: ").lower().strip()
         if user_choice == "y" :
             plt.figure(figsize=(7, max(8, len(moderate_cities) * 0.33)))
-            plt.barh(moderate_cities, mdrt_temperature)
+            plt.barh(moderate_cities, mdrt_temperature, color="orange")
             plt.title("Moderate City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
+            
+            plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
             plt.tight_layout()
             plt.savefig("Moderate_temperature.png", dpi =120)
             plt.show()  
@@ -214,10 +218,12 @@ def hottest_class(weather_hs) :
         user_choice = input("Do you Want to See the Visualization?? [y/n]: ").lower().strip()
         if user_choice == "y" :
             plt.figure(figsize=(7, max(8, len(hotcities) * 0.33)))
-            plt.barh(hotcities, hottest)
+            plt.barh(hotcities, hottest, color="red")
             plt.title("Hottest City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
+            
+            plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
             plt.tight_layout()
             plt.savefig("Hottest_Temperature.png", dpi=120)
             plt.show()  
