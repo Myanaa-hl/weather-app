@@ -66,7 +66,6 @@ def main_classification(weather_hs) :
             break
         else :
             print("The Input Not Match")
-    
                     
 def main() :
     weather_hs = weather_load()
