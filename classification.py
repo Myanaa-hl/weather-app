@@ -137,11 +137,11 @@ def moderate_class(weather_hs) :
         if user_choice == "y" :
             plt.figure(figsize=(7, max(8, len(moderate_cities) * 0.33)))
             plt.barh(moderate_cities, mdrt_temperature)
-            plt.title("Hottest City")
+            plt.title("Moderate City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
             plt.tight_layout()
-            plt.savefig("avg_temperature.png", dpi=120)
+            plt.savefig("Moderate_temperature.png", dpi =120)
             plt.show()  
             break
         elif user_choice == "n" :
@@ -201,7 +201,7 @@ def hottest_class(weather_hs) :
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
             plt.tight_layout()
-            plt.savefig("avg_temperature.png", dpi=120)
+            plt.savefig("Hottest_Temperature.png", dpi=120)
             plt.show()  
             break
         elif user_choice == "n" :
