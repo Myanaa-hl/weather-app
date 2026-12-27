@@ -70,8 +70,8 @@ def cold_class(weather_hs) :
     
     city_weather = {}
     city_ct = {}
-    cold_cities = []
-    cold_temperature = []
+    cold_cities = {}
+    cold_temperature = {}
             
     for ct in weather_hs :
         city = ct['city'] 
@@ -109,7 +109,12 @@ def cold_class(weather_hs) :
             plt.savefig("Cold_temperature.png", dpi =120)
             plt.show()  
             break       
-
+        elif user_choice == "n" :
+            break
+        else :
+            print("[y/n]!!")
+            continue
+        
     while True :
         user_choice = input("(quit for exit): ").lower().strip()
         if user_choice == "quit" :
@@ -125,8 +130,8 @@ def moderate_class(weather_hs) :
         print("Data Not Found")
         return False
     
-    moderate_cities = []
-    mdrt_temperature = []
+    moderate_cities = {}
+    mdrt_temperature = {}
     
     city_weather = {}
     city_ct = {}
@@ -187,8 +192,8 @@ def hottest_class(weather_hs) :
         print("Data Not Found")
         return False
     
-    hotcities = []
-    hottest = []
+    hotcities = {}
+    hottest = {}
     
     city_weather = {}
     city_ct = {}
