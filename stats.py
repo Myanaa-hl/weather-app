@@ -222,8 +222,18 @@ def date_stats(weather_hs) :
         if date_user == "y" :
             plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
             plt.plot(date_cart, date_avg , marker="o", color="black")
-            
-            plt.ylabel("°C")
+            for x, y in zip(date_cart, date_avg) :
+                plt.annotate(
+                    f"{y:,.0f}",
+                    (x,y),
+                    textcoords="offset points",
+                    xytext=(0,8),
+                    ha="center",
+                    fontsize=9,
+                    color="darkgrey"
+                )
+            plt.margins(y=0.15)
+            plt.ylabel("History Search")
             plt.xticks(rotation=45)
             plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
             plt.tight_layout()
