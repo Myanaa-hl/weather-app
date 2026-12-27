@@ -70,8 +70,8 @@ def cold_class(weather_hs) :
     
     city_weather = {}
     city_ct = {}
-    cold_cities = {}
-    cold_temperature = {}
+    cold_cities = []
+    cold_temperature = []
             
     for ct in weather_hs :
         city = ct['city'] 
@@ -130,8 +130,8 @@ def moderate_class(weather_hs) :
         print("Data Not Found")
         return False
     
-    moderate_cities = {}
-    mdrt_temperature = {}
+    moderate_cities = []
+    mdrt_temperature = []
     
     city_weather = {}
     city_ct = {}
@@ -192,8 +192,8 @@ def hottest_class(weather_hs) :
         print("Data Not Found")
         return False
     
-    hotcities = {}
-    hottest = {}
+    hotcities = []
+    hottest = []
     
     city_weather = {}
     city_ct = {}

@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 
 wide = 60
 #weather_stats
@@ -189,6 +190,9 @@ def date_stats(weather_hs) :
     
     date_stats = {}
     date_count = {}
+    date_avg = []
+    date_cart = []
+    
     if len(weather_hs) == 0 :
         print("The Data Not Found")
         return False
@@ -208,7 +212,29 @@ def date_stats(weather_hs) :
     for date in date_stats :
         average_date = date_stats[date] / date_count[date]
         print(f"{date:<10} {date_count[date]:>10} {average_date:>16,.2f}°C")
+        date_cart.append(date)
+        date_avg.append(date_count[date])
     print("=" * wides) 
+    
+    while True :
+        
+        date_user = input("Do You Want to See The Chart?? [y/n]: ").lower().strip()
+        if date_user == "y" :
+            plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
+            plt.plot(date_cart, date_avg , marker="o", color="black")
+            
+            plt.ylabel("°C")
+            plt.xticks(rotation=45)
+            plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
+            plt.tight_layout()
+            plt.savefig("Dates Chart.png", dpi =120)
+            plt.show()  
+            break
+        elif date_user == "n" :
+            break
+        else :
+            print("Again [y/n]!!")
+            continue
     
     while True :
         user_choice = input("(quit for exit): ").lower().strip()
