@@ -89,7 +89,7 @@ def cold_class(weather_hs) :
         average = city_weather[city] / city_ct[city]
         if average < 10 :
             category = ("Cold")
-            print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category:>15}") 
+            print(f"{city[:15]:<15} {city_ct[city]:<10} {average:>5,.2f}°C {category[:15]:>15}") 
             cold_cities.append(city)
             cold_temperature.append(average)
     print("=" * wd) 
@@ -99,7 +99,8 @@ def cold_class(weather_hs) :
         if user_input == "y" :
             
             plt.figure(figsize=(7, max(8, len(cold_cities) * 0.33)))
-            plt.barh(cold_cities, cold_temperature, color="darkblue")
+            cbars = plt.barh(cold_cities, cold_temperature, color="darkblue")
+            plt.bar_label(cbars, fmt="%.2f°C", padding=3, fontsize=7, color="black")
             plt.title("Coldest City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
@@ -161,7 +162,8 @@ def moderate_class(weather_hs) :
         user_choice = input("Do you Want to See the Visualization?? [y/n]: ").lower().strip()
         if user_choice == "y" :
             plt.figure(figsize=(7, max(8, len(moderate_cities) * 0.33)))
-            plt.barh(moderate_cities, mdrt_temperature, color="orange")
+            mbars = plt.barh(moderate_cities, mdrt_temperature, color="orange")
+            plt.bar_label(mbars, fmt="%.2f°C", padding=3, fontsize=7.5, color="black")
             plt.title("Moderate City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")
@@ -223,7 +225,9 @@ def hottest_class(weather_hs) :
         user_choice = input("Do you Want to See the Visualization?? [y/n]: ").lower().strip()
         if user_choice == "y" :
             plt.figure(figsize=(7, max(8, len(hotcities) * 0.33)))
-            plt.barh(hotcities, hottest, color="red")
+            bars = plt.barh(hotcities, hottest, color="red")    
+            plt.bar_label(bars, fmt="%.2f°C", padding=3, fontsize=8, color="black")
+            plt.margins(x=0.15)
             plt.title("Hottest City")
             plt.xlabel("Temperature (°C)")
             plt.ylabel("City")

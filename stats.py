@@ -110,7 +110,7 @@ def ovr_stats(weather_hs) :
     print(f"{country_ovr}'s Weather {max_weather:>18,.2f}°C")
     print("-" * 25)
     print(f"The Most Coldest Country is {min_ovr:>12}")
-    print(f"{min_ovr}'s Weather {min_weather:>20,.2f}°C")
+    print(f"{min_ovr[:20]}'s Weather {min_weather:>20,.2f}°C")
     print("-" * lenght)
     print("Wind Speed :")
     print(f"Overall Maximum Wind Speed {max_wind:>9}km/h")
@@ -227,10 +227,10 @@ def date_stats(weather_hs) :
                     f"{y:,.0f}",
                     (x,y),
                     textcoords="offset points",
-                    xytext=(0,8),
+                    xytext=(-2,10),
                     ha="center",
                     fontsize=9,
-                    color="darkgrey"
+                    color="darkblue"
                 )
             plt.margins(y=0.15)
             plt.ylabel("History Search")
