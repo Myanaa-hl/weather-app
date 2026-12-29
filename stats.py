@@ -198,6 +198,7 @@ def date_stats(weather_hs) :
     date_count = {}
     date_avg = []
     date_cart = []
+    date_temp = []
     
     if len(weather_hs) == 0 :
         print("The Data Not Found")
@@ -220,12 +221,15 @@ def date_stats(weather_hs) :
         print(f"{date:<10} {date_count[date]:>10} {average_date:>16,.2f}°C")
         date_cart.append(date)
         date_avg.append(date_count[date])
+        date_temp.append(average_date)
+        
     print("=" * wides) 
     
     while True :
         
         date_user = input("Do You Want to See The Chart?? [y/n]: ").lower().strip()
         if date_user == "y" :
+            
             plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
             plt.plot(date_cart, date_avg , marker="o", color="black")
             for x, y in zip(date_cart, date_avg) :
@@ -240,6 +244,7 @@ def date_stats(weather_hs) :
                 )
             plt.margins(y=0.15)
             plt.ylabel("History Search")
+            plt.title("Dates")
             plt.yticks(range(1, max(date_avg) + 3, 2))
             plt.ylim(0, max(date_avg)+ 3)
             plt.xticks(rotation=45)
@@ -254,12 +259,26 @@ def date_stats(weather_hs) :
         else :
             print("Again [y/n]!!")
             continue
+            
+    while True  :
+        
+        userc_temp = input("Do You Want to See the Temperature Chart?? [y/n]: ")
+        if userc_temp == "y" :
+            
+            plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
+            plt.plot(date_cart, date_temp, marker="o", color="black")             
+            plt.margins(y=0.15)
+            plt.ylabel("Temperature")
+            plt.title("Temperature Dates")
+            plt.xticks(rotation=45)
+            plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
+            plt.grid(axis="y", linestyle="--", color="grey" ,alpha=0.5)
+            
+            plt.tight_layout()
+            plt.savefig("Temperature Dates Chart.png", dpi =120)
+            plt.show()  
+            break        
+          
+        
     
-    while True :
-        user_choice = input("(quit for exit): ").lower().strip()
-        if user_choice == "quit" :
-            break
-        else :
-            print("Again!")
-            continue
 print()
