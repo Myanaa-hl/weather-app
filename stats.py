@@ -121,11 +121,11 @@ def ovr_stats(weather_hs) :
     print("-" * 25)
     label = f"{wind_name[:18]}'s Wind Speed"
     print(f"The Most Windy Country is {wind_name:>14}")
-    print(f"{label:<30}{max_wind:>16}km/h")
+    print(f"{label:<30}{max_wind:>6}km/h")
     print("-" * 25)
     print(f"The Less Windy Country is {wind_miname:>14}")
     label = f"{wind_miname[:18]}'s Wind Speed"
-    print(f"{label:<30}{min_wind:>11}km/h")
+    print(f"{label:<30}{min_wind:>6}km/h")
     print("-" * lenght)
     print("Humidity :")
     print(f"Overall Maximum Humidity {max_humid:>14,.0f}%")
@@ -134,11 +134,11 @@ def ovr_stats(weather_hs) :
     print("-" * 25)
     print(f"The Most Humid Country is {max_humid_name:>14}")
     label = f"{max_humid_name[:19]}'s Humidity"
-    print(f"{label:<30}{max_humid:>13,.0f}%")
+    print(f"{label:<30}{max_humid:>9,.0f}%")
     print("-" * 25)
     print(f"The Less Humid Country is {min_humid_name:>14}")
     label = f"{min_humid_name[:19]}'s Humidity"
-    print(f"{label:<30} {min_humid:>14,.0f}%")
+    print(f"{label:<30}{min_humid:>9,.0f}%")
     print("=" * lenght)
     
     while True :
@@ -240,8 +240,11 @@ def date_stats(weather_hs) :
                 )
             plt.margins(y=0.15)
             plt.ylabel("History Search")
+            plt.yticks(range(1, max(date_avg) + 3, 2))
+            plt.ylim(0, max(date_avg)+ 3)
             plt.xticks(rotation=45)
             plt.grid(axis="x", linestyle="--", color="grey" ,alpha=0.5)
+            plt.grid(axis="y", linestyle="--", color="grey" ,alpha=0.5)
             plt.tight_layout()
             plt.savefig("Dates Chart.png", dpi =120)
             plt.show()  
