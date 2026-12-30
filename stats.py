@@ -237,7 +237,7 @@ def date_stats(weather_hs) :
                     f"{y:,.0f}",
                     (x,y),
                     textcoords="offset points",
-                    xytext=(-2,10),
+                    xytext=(4,10),
                     ha="center",
                     fontsize=9,
                     color="darkblue"
@@ -266,7 +266,17 @@ def date_stats(weather_hs) :
         if userc_temp == "y" :
             
             plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
-            plt.plot(date_cart, date_temp, marker="o", color="black")             
+            plt.plot(date_cart, date_temp, marker="o", color="black")  
+            for x, y in zip(date_cart, date_temp) :
+                plt.annotate(
+                    f"{y:,.0f}",
+                    (x,y),
+                    textcoords="offset points",
+                    xytext=(-2,10),
+                    ha="center",
+                    fontsize=9,
+                    color="darkblue")            
+                       
             plt.margins(y=0.15)
             plt.ylabel("Temperature")
             plt.title("Temperature Dates")
@@ -277,7 +287,12 @@ def date_stats(weather_hs) :
             plt.tight_layout()
             plt.savefig("Temperature Dates Chart.png", dpi =120)
             plt.show()  
-            break        
+            break   
+        elif userc_temp == "n" :
+            break
+        else :
+            print("Again [y/n]!!")
+            continue     
           
         
     

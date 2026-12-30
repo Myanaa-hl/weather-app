@@ -122,6 +122,11 @@ date,country,city,latitude,longitude,temperature,humidity,wind_speed
 28/12/2026,Australia,Monash,-34.2384,140.56131,23.3,55.0,1.7
 28/12/2026,Russia,Moscow,55.75204,37.61781,-2.8,92.0,6.9
 28/12/2026,Morocco,Casablanca,33.58831,-7.61138,14.5,95.0,3.7
-30/12/2026,Egypt,Cairo,30.06263,31.24967,13.1,65,4.0
-30/12/2026,Egypt,Alexandria,31.20176,29.91582,15.5,87,11.8
-30/12/2026,Libya,Tripoli,32.88743,13.18733,15.4,90,5.2
+30/12/2026,Egypt,Cairo,30.06263,31.24967,13.1,65.0,4.0
+30/12/2026,Egypt,Alexandria,31.20176,29.91582,15.5,87.0,11.8
+30/12/2026,Libya,Tripoli,32.88743,13.18733,15.4,90.0,5.2
+31/12/2026,Australia,Newcastle,-32.92953,151.7801,22.4,78,14.0
+31/12/2026,United Kingdom,London,51.50853,-0.12574,6.4,74,15.1
+31/12/2026,United Kingdom,Oxford,51.75222,-1.25596,5.1,86,13.3
+31/12/2026,United Kingdom,Birmingham,52.48142,-1.89983,3.8,86,10.4
+31/12/2026,United Kingdom,Bradford,53.79391,-1.75206,2.8,92,18.0
