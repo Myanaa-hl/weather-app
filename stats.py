@@ -197,7 +197,7 @@ def date_stats(weather_hs) :
     date_stats = {}
     date_count = {}
     date_avg = []
-    date_cart = []
+    date_cart = [] 
     date_temp = []
     
     if len(weather_hs) == 0 :
@@ -224,12 +224,17 @@ def date_stats(weather_hs) :
         date_temp.append(average_date)
         
     print("=" * wides) 
-    
+        
     while True :
         
-        date_user = input("Do You Want to See The Chart?? [y/n]: ").lower().strip()
-        if date_user == "y" :
-            
+        print()
+        print("1. Dates Chart By History Search")
+        print("2. Dates Chart By Temperature")
+        print("3. Quit")
+        
+        u = input("Use Number").strip()
+        
+        if u == "1" :
             plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
             plt.plot(date_cart, date_avg , marker="o", color="black")
             for x, y in zip(date_cart, date_avg) :
@@ -253,18 +258,9 @@ def date_stats(weather_hs) :
             plt.tight_layout()
             plt.savefig("Dates Chart.png", dpi =120)
             plt.show()  
-            break
-        elif date_user == "n" :
-            break
-        else :
-            print("Again [y/n]!!")
-            continue
-            
-    while True  :
+            break  
         
-        userc_temp = input("Do You Want to See the Temperature Chart?? [y/n]: ")
-        if userc_temp == "y" :
-            
+        elif u == "2" :
             plt.figure(figsize=(max(8, len(date_cart) * 0.33), 5))
             plt.plot(date_cart, date_temp, marker="o", color="black")  
             for x, y in zip(date_cart, date_temp) :
@@ -287,13 +283,11 @@ def date_stats(weather_hs) :
             plt.tight_layout()
             plt.savefig("Temperature Dates Chart.png", dpi =120)
             plt.show()  
-            break   
-        elif userc_temp == "n" :
             break
+        elif u == "3" :
+            break                
         else :
             print("Again [y/n]!!")
-            continue     
-          
+            continue
         
-    
 print()
