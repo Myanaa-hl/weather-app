@@ -23,7 +23,7 @@ def temperature_chart(weather_hs) :
     plt.figure(figsize=(7, max(8, len(cities) * 0.33)))
     plt.tight_layout()
     
-    plt.barh(cities[:20], temperatures[:20], height=0.55)
+    plt.barh(cities, temperatures, height=0.55)
     
     plt.title("City Temperature")
     plt.ylabel("Cities")
