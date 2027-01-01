@@ -2,31 +2,52 @@ import matplotlib.pyplot as plt
 
 def temperature_chart(weather_hs) :
     
-    cities = []
-    temperatures = []
+    country_hot = []
+    country_moderate = []
+    country_cold = []
+    
+    temperatures_cold = []
+    temperatures_hot = []
+    temperatures_moderate = []
 
-    cities_count = {}
-    temperature_count = {}
+    #temperature
+    cthot_count = {}
+    ctcold_count = {}
+    ctmod_count = {}
+    #amount
+    hot_count = {}
+    cold_count = {}
+    moderate_count = {}
+    
     for weather in weather_hs :
-        city = weather['city']
+        country = weather['country']
         temperature = weather['temperature']
+        cthot_count[country] = cthot_count.get(country, 0) + temperature
+        ctcold_count[country] = ctcold_count.get(country, 0) + temperature
+        ctmod_count[country] = ctmod_count.get(country, 0) + temperature
         
-        cities_count[city] = cities_count.get(city, 0) + temperature
-        temperature_count[city] = temperature_count.get(city, 0) + 1
+        hot_count[country] = hot_count.get(country, 0) + 1
+        cold_count[country] = cold_count.get(country, 0) + 1
+        moderate_count[country] = moderate_count.get(country, 0) + 1
         
-    for city in cities_count :
-        average = cities_count[city] / temperature_count[city]
+    #moderate
+    for country in ctmod_count :
+        average = ctmod_count[country] / moderate_count[country]
+        if 10 <= average < 25 :
+            temperatures_moderate.append(average)
+            country_moderate.append(country)
+    
+    #cold
+    for country in ctcold_count :
+        average = ctcold_count[country] / cold_count[country]
+        if average < 10 :
+            temperatures_cold.append(average)
+            country_cold.append(country)
+    
+    for country in cthot_count :
+        average - cthot_count[country] / hot_count[country]
+        if average >= 25 : 
+            temperatures_hot.append(average)
+            country_hot.append(country)
+            
         
-        cities.append(city)
-        temperatures.append(average)
-    
-    plt.figure(figsize=(7, max(8, len(cities) * 0.33)))
-    plt.tight_layout()
-    
-    plt.barh(cities, temperatures, height=0.55)
-    
-    plt.title("City Temperature")
-    plt.ylabel("Cities")
-    plt.xlabel("Temperature (°C)")
-
-    plt.show()
